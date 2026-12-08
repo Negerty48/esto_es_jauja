@@ -1,0 +1,111 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { siteConfig } from '../../config/site';
+
+interface Props {
+  fiestas?: CollectionEntry<'fiestas'>[];
+}
+
+const { fiestas = [] } = Astro.props;
+
+const hasVideo = siteConfig.hero.videoPath.trim().length > 0;
+const hasPoster = siteConfig.hero.videoPosterPath.trim().length > 0;
+const hasLogo = siteConfig.hero.logoPath.trim().length > 0;
+
+const mosaicImages = fiestas
+  .map((f) => ({ src: f.data.imagen_portada, alt: f.data.titulo }))
+  .slice(0, 3);
+---
+
+<section
+  aria-label="Presentación del proyecto"
+  class="relative w-full overflow-hidden border-b border-neutral-200 bg-neutral-950 text-white"
+>
+  <div class="relative flex aspect-video min-h-[420px] w-full items-center justify-center sm:min-h-[460px] md:aspect-[16/7] md:min-h-[380px] lg:aspect-[21/9] lg:max-h-[560px]">
+    {/* Fondo: vídeo en bucle sin sonido o mosaico fotográfico de respaldo */}
+    {hasVideo ? (
+      <video
+        class="absolute inset-0 h-full w-full object-cover"
+        src={siteConfig.hero.videoPath}
+        poster={hasPoster ? siteConfig.hero.videoPosterPath : undefined}
+        autoplay
+        muted
+        loop
+        playsinline
+        aria-hidden="true"
+      />
+    ) : mosaicImages.length > 0 ? (
+      <div
+        class:list={[
+          'absolute inset-0 grid h-full w-full gap-px bg-neutral-900',
+          mosaicImages.length === 1
+            ? 'grid-cols-1'
+            : mosaicImages.length === 2
+              ? 'grid-cols-2'
+              : 'grid-cols-1 sm:grid-cols-3',
+        ]}
+        aria-hidden="true"
+      >
+        {mosaicImages.map((img) => (
+          <div class="relative h-full w-full overflow-hidden">
+            <img
+              src={img.src}
+              alt=""
+              class="h-full w-full object-cover opacity-80 grayscale-[20%] transition-transform duration-700"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="absolute inset-0 bg-neutral-950" aria-hidden="true" />
+    )}
+
+    {/* Velo neutro para garantizar alto contraste editorial */}
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/55 to-neutral-950/45"
+      aria-hidden="true"
+    />
+
+    {/* Contenido centrado: logotipo unificado + lema */}
+    <div class="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-6 py-16 text-center sm:px-8">
+      <p class="text-[11px] font-medium tracking-[0.25em] text-neutral-300 uppercase">
+        {siteConfig.hero.eyebrow}
+      </p>
+
+      {hasLogo ? (
+        <img
+          src={siteConfig.hero.logoPath}
+          alt={siteConfig.nombre}
+          class="mt-5 max-h-20 w-auto object-contain sm:max-h-24"
+        />
+      ) : (
+        <h1 class="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          {siteConfig.nombre}
+        </h1>
+      )}
+
+      <div class="my-5 h-px w-12 bg-white/40" aria-hidden="true" />
+
+      <p class="max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
+        {siteConfig.lema}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="#ruta-documental"
+          class="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-xs font-semibold tracking-wide text-neutral-950 uppercase transition-colors hover:bg-neutral-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+        >
+          Explorar archivo
+        </a>
+        <a
+          href="/mapa"
+          class="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/5 px-5 py-2.5 text-xs font-medium tracking-wide text-white uppercase backdrop-blur-xs transition-colors hover:border-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+        >
+          Ver mapa de ruta
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+import type { FiestaData } from '../content.config';
+import BaseLayout from './BaseLayout.astro';
+import VideoCabecera from '../components/entrada/VideoCabecera.astro';
+import FichaTecnica from '../components/entrada/FichaTecnica.astro';
+import CarruselTecnico from '../components/entrada/CarruselTecnico.astro';
+import MaterialInedito from '../components/entrada/MaterialInedito.astro';
+import CuadernoCampo from '../components/entrada/CuadernoCampo.astro';
+
+interface Props {
+  fiesta: FiestaData;
+}
+
+const { fiesta } = Astro.props;
+---
+
+<BaseLayout
+  title={`${fiesta.titulo} (${fiesta.localidad})`}
+  description={fiesta.resumen}
+  ogImage={fiesta.imagen_portada}
+  ogImageAlt={`Portada documental de ${fiesta.titulo} en ${fiesta.localidad}`}
+  ogType="article"
+  publishedTime={fiesta.fecha.toISOString()}
+>
+  <article>
+    {/* 1º Vídeo de cabecera 16:9 (sin autoplay) */}
+    <VideoCabecera
+      titulo={fiesta.titulo}
+      youtubeId={fiesta.youtube_id}
+      imagenPortada={fiesta.imagen_portada}
+      localidad={fiesta.localidad}
+    />
+
+    {/* 2º Ficha técnica */}
+    <FichaTecnica fiesta={fiesta} />
+
+    {/* 3º Crónica e Impresiones (MDX con CitaDestacada) */}
+    <section
+      aria-labelledby="cronica-impresiones-titulo"
+      class="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8"
+    >
+      <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+        Crónica e impresiones
+      </p>
+      <h2 id="cronica-impresiones-titulo" class="sr-only">
+        Crónica e impresiones de {fiesta.titulo}
+      </h2>
+
+      <div class="prose prose-neutral prose-base mt-6 max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-neutral-950 prose-p:leading-8 prose-p:text-neutral-800 prose-a:text-neutral-950 prose-a:underline-offset-4 prose-strong:text-neutral-950 sm:prose-lg">
+        <slot />
+      </div>
+    </section>
+
+    {/* 4º Carrusel fotográfico técnico (condicional) */}
+    <CarruselTecnico items={fiesta.carrusel} tituloFiesta={fiesta.titulo} />
+
+    {/* 5º Material inédito en YouTube oculto (condicional) */}
+    <MaterialInedito items={fiesta.material_inedito} />
+
+    {/* 6º Cuaderno de campo con renderizado condicional por subsección */}
+    <CuadernoCampo cuaderno={fiesta.cuaderno_campo} localidad={fiesta.localidad} />
+
+    {/* Navegación final de entrada */}
+    <nav
+      aria-label="Navegación al final de la entrada"
+      class="mx-auto mt-6 max-w-4xl border-t border-neutral-200 px-4 pt-8 sm:px-6"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-4 text-sm">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 font-medium text-neutral-700 transition-colors hover:text-neutral-950"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Volver a todas las fiestas</span>
+        </a>
+        <a
+          href="/mapa"
+          class="inline-flex items-center gap-2 font-medium text-neutral-700 transition-colors hover:text-neutral-950"
+        >
+          <span>Ubicar en el Mapa de Ruta</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

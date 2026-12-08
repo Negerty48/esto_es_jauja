@@ -1,0 +1,46 @@
+---
+import type { EstadoFiesta } from '../../content.config';
+
+interface Props {
+  estado: EstadoFiesta;
+  size?: 'sm' | 'md';
+}
+
+const { estado, size = 'sm' } = Astro.props;
+
+const meta: Record<
+  EstadoFiesta,
+  { label: string; dotClass: string; badgeClass: string }
+> = {
+  publicada: {
+    label: 'Publicada',
+    dotClass: 'bg-emerald-600',
+    badgeClass: 'border-neutral-900 bg-neutral-900 text-white',
+  },
+  'en-montaje': {
+    label: 'En montaje',
+    dotClass: 'bg-amber-500',
+    badgeClass: 'border-neutral-300 bg-neutral-100 text-neutral-900',
+  },
+  proxima: {
+    label: 'Próxima parada',
+    dotClass: 'bg-neutral-400',
+    badgeClass: 'border-neutral-200 bg-white text-neutral-700',
+  },
+};
+
+const current = meta[estado];
+const sizeClass =
+  size === 'md' ? 'px-3 py-1 text-xs gap-2' : 'px-2.5 py-0.5 text-[11px] gap-1.5';
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-full border font-medium tracking-wide uppercase',
+    sizeClass,
+    current.badgeClass,
+  ]}
+>
+  <span class:list={['h-1.5 w-1.5 rounded-full', current.dotClass]} aria-hidden="true"></span>
+  {current.label}
+</span>

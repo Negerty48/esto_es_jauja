@@ -1,0 +1,172 @@
+media:
+  input: public/media/fiestas
+  output: /media/fiestas
+
+content:
+  - name: fiestas
+    label: Fiestas
+    description: Entradas documentales del proyecto (1 archivo .mdx por fiesta).
+    type: collection
+    path: src/content/fiestas
+    filename: "{fields.titulo}.mdx"
+    format: yaml-frontmatter
+    view:
+      fields: [imagen_portada, titulo, estado, localidad, fecha, km_recorridos]
+      primary: titulo
+      default:
+        sort: fecha
+        order: desc
+    fields:
+      - name: titulo
+        label: Título de la fiesta
+        type: string
+        required: true
+
+      - name: estado
+        label: Estado de producción
+        type: select
+        required: true
+        default: proxima
+        options:
+          values:
+            - value: publicada
+              label: Publicada
+            - value: en-montaje
+              label: En Montaje
+            - value: proxima
+              label: Próxima parada
+
+      - name: fecha
+        label: Fecha de la fiesta
+        type: date
+        required: true
+
+      - name: localidad
+        label: Localidad
+        description: Municipio y provincia (ej. "Pueblo Ejemplo, Cantabria").
+        type: string
+        required: true
+
+      - name: coordenadas
+        label: Coordenadas geográficas
+        type: object
+        fields:
+          - name: lat
+            label: Latitud
+            type: number
+            required: true
+            options:
+              step: any
+              min: -90
+              max: 90
+          - name: lng
+            label: Longitud
+            type: number
+            required: true
+            options:
+              step: any
+              min: -180
+              max: 180
+
+      - name: km_recorridos
+        label: Kilómetros recorridos
+        description: Distancia total ida y vuelta (usada para el contador automático de impacto ambiental).
+        type: number
+        default: 0
+        options:
+          min: 0
+
+      - name: categoria_patrimonial
+        label: Categoría patrimonial
+        description: Opcional (ej. "Interés Turístico Nacional", "UNESCO").
+        type: string
+
+      - name: resumen
+        label: Resumen
+        description: Una frase potente que resuma la esencia de la fiesta.
+        type: text
+        required: true
+
+      - name: imagen_portada
+        label: Imagen de portada
+        description: Sube una imagen a public/media/fiestas o pega una URL externa (Cloudinary / R2).
+        type: image
+        required: true
+        options:
+          extensions: [jpg, jpeg, png, webp, avif, svg]
+
+      - name: youtube_id
+        label: ID del vídeo principal en YouTube
+        description: Opcional si la fiesta está "en-montaje" o es "proxima" (ej. dQw4w9WgXcQ).
+        type: string
+
+      - name: carrusel
+        label: Carrusel técnico (fotografías + detrás de cámaras)
+        type: object
+        list: true
+        fields:
+          - name: imagen
+            label: Fotografía
+            type: image
+            required: true
+            options:
+              extensions: [jpg, jpeg, png, webp, avif, svg]
+          - name: descripcion
+            label: Descripción de la escena
+            description: Qué pasaba en el momento de la captura.
+            type: text
+            required: true
+          - name: datos_tecnicos
+            label: Datos técnicos
+            description: Cámara, lente, exposición y notas de rodaje.
+            type: string
+            required: true
+
+      - name: material_inedito
+        label: Material inédito (YouTube oculto)
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título del clip
+            type: string
+            required: true
+          - name: descripcion
+            label: Descripción
+            type: text
+            required: true
+          - name: youtube_id
+            label: ID de YouTube (vídeo oculto)
+            type: string
+            required: true
+
+      - name: cuaderno_campo
+        label: Cuaderno de campo (guía práctica)
+        description: Todos los campos son opcionales; solo se mostrarán los que tengan contenido.
+        type: object
+        fields:
+          - name: aparcamiento
+            label: Aparcamiento
+            type: text
+          - name: normas_respeto
+            label: Normas de respeto
+            type: text
+          - name: gastronomia
+            label: Gastronomía
+            type: text
+          - name: alojamiento
+            label: Alojamiento
+            type: text
+          - name: tiendas_restaurantes
+            label: Tiendas y restaurantes
+            type: text
+          - name: apoyo_local
+            label: Apoyo local
+            type: text
+
+      - name: body
+        label: Crónica e Impresiones (MDX)
+        description: 'Texto editorial de la fiesta. Puedes insertar citas literales con: <CitaDestacada autor="Nombre, vecino">Texto de la cita.</CitaDestacada>'
+        type: code
+        options:
+          format: mdx

@@ -1,0 +1,203 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { EstadoFiesta } from '../../content.config';
+import FiestaCard from './FiestaCard.astro';
+import SugerenciasForm from './SugerenciasForm.astro';
+
+interface Props {
+  fiestas: CollectionEntry<'fiestas'>[];
+}
+
+const { fiestas } = Astro.props;
+
+const publicadas = fiestas
+  .filter((f) => f.data.estado === 'publicada')
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+
+const enMontaje = fiestas
+  .filter((f) => f.data.estado === 'en-montaje')
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+
+const proximas = fiestas
+  .filter((f) => f.data.estado === 'proxima')
+  .sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime());
+
+interface SeccionEstado {
+  id: EstadoFiesta;
+  titulo: string;
+  vacio: string;
+  items: CollectionEntry<'fiestas'>[];
+}
+
+const secciones: SeccionEstado[] = [
+  {
+    id: 'publicada',
+    titulo: 'Publicadas',
+    vacio: 'Todavía no hay fiestas publicadas. Muy pronto estará disponible el primer capítulo.',
+    items: publicadas,
+  },
+  {
+    id: 'en-montaje',
+    titulo: 'En Montaje',
+    vacio: 'No hay ningún documental en fase de montaje en este momento.',
+    items: enMontaje,
+  },
+  {
+    id: 'proxima',
+    titulo: 'Próximas paradas',
+    vacio: 'Aún estamos definiendo las próximas paradas. ¡Envíanos tu propuesta más abajo!',
+    items: proximas,
+  },
+];
+
+const filtros: Array<{ value: 'todas' | EstadoFiesta; label: string; count: number }> = [
+  { value: 'todas', label: 'Todas', count: fiestas.length },
+  { value: 'publicada', label: 'Publicadas', count: publicadas.length },
+  { value: 'en-montaje', label: 'En Montaje', count: enMontaje.length },
+  { value: 'proxima', label: 'Próximas paradas', count: proximas.length },
+];
+---
+
+<section id="ruta-documental" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20 lg:px-8">
+  {/* Cabecera de la línea temporal y filtros por estado */}
+  <div class="flex flex-col gap-6 border-b border-neutral-200 pb-8 md:flex-row md:items-end md:justify-between">
+    <div class="max-w-xl">
+      <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+        Diario de ruta
+      </p>
+      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl">
+        Estado del archivo documental
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+        Seguimiento abierto de cada parada del viaje: desde la planificación inicial hasta la
+        publicación completa del documental y su cuaderno de campo.
+      </p>
+    </div>
+
+    <div
+      role="group"
+      aria-label="Filtrar fiestas por estado"
+      class="flex flex-wrap items-center gap-2"
+      data-estado-filters
+    >
+      {filtros.map((filtro, index) => (
+        <button
+          type="button"
+          data-filter-value={filtro.value}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          class:list={[
+            'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2',
+            index === 0
+              ? 'border-neutral-950 bg-neutral-950 text-white'
+              : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 hover:text-neutral-950',
+          ]}
+        >
+          <span>{filtro.label}</span>
+          <span
+            data-filter-count
+            class:list={[
+              'rounded-full px-1.5 py-0.5 text-[10px] leading-none',
+              index === 0 ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-600',
+            ]}
+          >
+            {filtro.count}
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  {/* Línea temporal vertical por los 3 estados */}
+  <div class="mt-12 space-y-16 sm:space-y-20" data-timeline-sections>
+    {secciones.map((seccion) => (
+      <section
+        id={`estado-${seccion.id}`}
+        data-section-estado={seccion.id}
+        aria-labelledby={`titulo-${seccion.id}`}
+        class="scroll-mt-24"
+      >
+        <h3
+          id={`titulo-${seccion.id}`}
+          class="text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl"
+        >
+          {seccion.titulo}
+        </h3>
+
+        {seccion.items.length > 0 ? (
+          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {seccion.items.map((fiesta) => (
+              <FiestaCard fiesta={fiesta} />
+            ))}
+          </div>
+        ) : (
+          <p class="mt-6 rounded-xl border border-neutral-200 bg-neutral-50 px-5 py-6 text-sm text-neutral-600">
+            {seccion.vacio}
+          </p>
+        )}
+
+        {seccion.id === 'proxima' && <SugerenciasForm />}
+      </section>
+    ))}
+  </div>
+</section>
+
+<script>
+  const filterGroup = document.querySelector('[data-estado-filters]');
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section-estado]'));
+
+  if (filterGroup) {
+    const buttons = Array.from(filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter-value]'));
+
+    const activeBtnClasses = ['border-neutral-950', 'bg-neutral-950', 'text-white'];
+    const inactiveBtnClasses = [
+      'border-neutral-200',
+      'bg-white',
+      'text-neutral-700',
+      'hover:border-neutral-400',
+      'hover:text-neutral-950',
+    ];
+    const activeCountClasses = ['bg-white/20', 'text-white'];
+    const inactiveCountClasses = ['bg-neutral-100', 'text-neutral-600'];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filterValue || 'todas';
+
+        buttons.forEach((other) => {
+          const isSelected = other === btn;
+          other.setAttribute('aria-pressed', String(isSelected));
+          other.classList.remove(...(isSelected ? inactiveBtnClasses : activeBtnClasses));
+          other.classList.add(...(isSelected ? activeBtnClasses : inactiveBtnClasses));
+
+          const countEl = other.querySelector<HTMLElement>('[data-filter-count]');
+          if (countEl) {
+            countEl.classList.remove(...(isSelected ? inactiveCountClasses : activeCountClasses));
+            countEl.classList.add(...(isSelected ? activeCountClasses : inactiveCountClasses));
+          }
+        });
+
+        sections.forEach((section) => {
+          const estado = section.dataset.sectionEstado;
+          const visible = selected === 'todas' || estado === selected;
+          section.hidden = !visible;
+        });
+      });
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const toggle = target?.closest<HTMLButtonElement>('[data-production-toggle]');
+    if (!toggle) return;
+
+    const controlsId = toggle.getAttribute('aria-controls');
+    if (!controlsId) return;
+
+    const notice = document.getElementById(controlsId);
+    if (!notice) return;
+
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isExpanded));
+    notice.hidden = isExpanded;
+  });
+</script>

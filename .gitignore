@@ -34,8 +34,9 @@ ENV/
 env.bak/
 venv.bak/
 
-# Node.js (if any dependencies added in future)
+# Node.js & Astro
 node_modules/
+.astro/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

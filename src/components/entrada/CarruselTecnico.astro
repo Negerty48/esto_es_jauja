@@ -1,0 +1,240 @@
+---
+import type { FiestaData } from '../../content.config';
+
+interface Props {
+  items?: FiestaData['carrusel'];
+  tituloFiesta: string;
+}
+
+const { items = [], tituloFiesta } = Astro.props;
+const hasItems = items.length > 0;
+const hasMultiple = items.length > 1;
+const totalPadded = String(items.length).padStart(2, '0');
+---
+
+{hasItems && (
+  <section
+    aria-labelledby="carrusel-tecnico-titulo"
+    class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="flex flex-col gap-2 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+          Fotografía y detrás de cámaras
+        </p>
+        <h2
+          id="carrusel-tecnico-titulo"
+          class="mt-1.5 text-2xl font-semibold tracking-tight text-neutral-950"
+        >
+          Galería y apuntes técnicos
+        </h2>
+      </div>
+
+      {hasMultiple && (
+        <div class="flex items-center justify-between gap-3 pt-2 sm:justify-end sm:pt-0">
+          <span
+            data-carrusel-counter
+            aria-live="polite"
+            class="font-mono text-xs text-neutral-600"
+          >
+            01 / {totalPadded}
+          </span>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-carrusel-prev
+              aria-label="Fotografía anterior"
+              class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-900 transition-colors hover:border-neutral-950 hover:bg-neutral-950 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-carrusel-next
+              aria-label="Fotografía siguiente"
+              class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-900 transition-colors hover:border-neutral-950 hover:bg-neutral-950 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div
+      data-carrusel
+      data-total={items.length}
+      tabindex="0"
+      aria-roledescription="carousel"
+      aria-label={`Galería fotográfica técnica de ${tituloFiesta}`}
+      class="mt-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-4"
+    >
+      <div class="overflow-hidden rounded-xl border border-neutral-200 bg-white">
+        {items.map((item, index) => (
+          <figure
+            data-carrusel-slide={index}
+            hidden={index !== 0}
+            class="flex flex-col"
+          >
+            <div class="relative aspect-[3/2] w-full overflow-hidden bg-neutral-100">
+              <img
+                src={item.imagen}
+                alt={`${tituloFiesta} — fotografía ${index + 1} de ${items.length}: ${item.descripcion}`}
+                class="h-full w-full object-cover"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </div>
+
+            <figcaption class="grid gap-5 p-5 sm:p-6 md:grid-cols-12 md:items-start">
+              <div class="min-w-0 md:col-span-7">
+                <p class="text-[11px] font-semibold tracking-[0.16em] text-neutral-500 uppercase">
+                  En la escena
+                </p>
+                <p class="mt-2 text-sm leading-relaxed text-neutral-800 sm:text-base">
+                  {item.descripcion}
+                </p>
+              </div>
+
+              <div class="min-w-0 rounded-lg border border-neutral-200 bg-neutral-50 p-4 md:col-span-5">
+                <div class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-neutral-600 uppercase">
+                  <svg
+                    class="h-3.5 w-3.5 text-neutral-500"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                    <circle cx="12" cy="13" r="3" />
+                  </svg>
+                  <span>Datos técnicos</span>
+                </div>
+                <p class="mt-2 font-mono text-xs leading-relaxed text-neutral-800">
+                  {item.datos_tecnicos}
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      {hasMultiple && (
+        <div
+          class="mt-4 flex flex-wrap items-center justify-center gap-2"
+          role="tablist"
+          aria-label="Seleccionar fotografía de la galería"
+        >
+          {items.map((item, index) => (
+            <button
+              type="button"
+              role="tab"
+              data-carrusel-thumb={index}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-label={`Ver fotografía ${index + 1} de ${items.length}`}
+              class:list={[
+                'group relative h-12 w-18 cursor-pointer overflow-hidden rounded-md border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 sm:h-14 sm:w-20',
+                index === 0
+                  ? 'border-neutral-950 opacity-100 ring-1 ring-neutral-950'
+                  : 'border-neutral-200 opacity-55 hover:opacity-90',
+              ]}
+            >
+              <img
+                src={item.imagen}
+                alt=""
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<script>
+  const carousels = document.querySelectorAll<HTMLElement>('[data-carrusel]');
+
+  carousels.forEach((root) => {
+    const section = root.closest('section');
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-carrusel-slide]'));
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-carrusel-thumb]'));
+    const prevBtn = section?.querySelector<HTMLButtonElement>('[data-carrusel-prev]');
+    const nextBtn = section?.querySelector<HTMLButtonElement>('[data-carrusel-next]');
+    const counter = section?.querySelector<HTMLElement>('[data-carrusel-counter]');
+
+    if (slides.length <= 1) return;
+
+    let current = 0;
+    const total = slides.length;
+    const totalPadded = String(total).padStart(2, '0');
+
+    const activeThumbClasses = ['border-neutral-950', 'opacity-100', 'ring-1', 'ring-neutral-950'];
+    const inactiveThumbClasses = ['border-neutral-200', 'opacity-55', 'hover:opacity-90'];
+
+    const goTo = (index: number) => {
+      current = (index + total) % total;
+
+      slides.forEach((slide, i) => {
+        slide.hidden = i !== current;
+      });
+
+      thumbs.forEach((thumb, i) => {
+        const isActive = i === current;
+        thumb.setAttribute('aria-selected', String(isActive));
+        thumb.classList.remove(...(isActive ? inactiveThumbClasses : activeThumbClasses));
+        thumb.classList.add(...(isActive ? activeThumbClasses : inactiveThumbClasses));
+      });
+
+      if (counter) {
+        counter.textContent = `${String(current + 1).padStart(2, '0')} / ${totalPadded}`;
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => goTo(current - 1));
+    nextBtn?.addEventListener('click', () => goTo(current + 1));
+
+    thumbs.forEach((thumb, i) => {
+      thumb.addEventListener('click', () => goTo(i));
+    });
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(current - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(current + 1);
+      }
+    });
+
+    let touchStartX = 0;
+    root.addEventListener(
+      'touchstart',
+      (event) => {
+        touchStartX = event.changedTouches[0]?.clientX ?? 0;
+      },
+      { passive: true }
+    );
+    root.addEventListener(
+      'touchend',
+      (event) => {
+        const touchEndX = event.changedTouches[0]?.clientX ?? 0;
+        const delta = touchEndX - touchStartX;
+        if (Math.abs(delta) > 45) {
+          goTo(delta < 0 ? current + 1 : current - 1);
+        }
+      },
+      { passive: true }
+    );
+  });
+</script>

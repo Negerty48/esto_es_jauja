@@ -1,0 +1,68 @@
+---
+import type { FiestaData } from '../../content.config';
+
+interface Props {
+  cuaderno?: FiestaData['cuaderno_campo'];
+  localidad: string;
+}
+
+const { cuaderno, localidad } = Astro.props;
+
+interface CampoItem {
+  key: keyof NonNullable<FiestaData['cuaderno_campo']>;
+  label: string;
+  value?: string;
+}
+
+const todosLosCampos: CampoItem[] = [
+  { key: 'aparcamiento', label: 'Aparcamiento y accesos', value: cuaderno?.aparcamiento },
+  { key: 'normas_respeto', label: 'Normas de respeto', value: cuaderno?.normas_respeto },
+  { key: 'gastronomia', label: 'Gastronomía local', value: cuaderno?.gastronomia },
+  { key: 'alojamiento', label: 'Alojamiento y pernocta', value: cuaderno?.alojamiento },
+  {
+    key: 'tiendas_restaurantes',
+    label: 'Tiendas y restaurantes',
+    value: cuaderno?.tiendas_restaurantes,
+  },
+  { key: 'apoyo_local', label: 'Cómo apoyar al pueblo', value: cuaderno?.apoyo_local },
+];
+
+const campos = todosLosCampos.filter((item) => Boolean(item.value && item.value.trim().length > 0));
+---
+
+{campos.length > 0 && (
+  <section
+    aria-labelledby="cuaderno-campo-titulo"
+    class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16"
+  >
+    <div class="rounded-2xl border-2 border-neutral-950 bg-neutral-50/60 p-6 sm:p-10">
+      <div class="flex flex-col gap-2 border-b border-neutral-300 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-neutral-600 uppercase">
+            Guía práctica de campo
+          </p>
+          <h2
+            id="cuaderno-campo-titulo"
+            class="mt-1.5 text-2xl font-semibold tracking-tight text-neutral-950"
+          >
+            Cuaderno de campo
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-neutral-500">
+          Notas sobre el terreno · {localidad}
+        </p>
+      </div>
+
+      <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+        {campos.map((campo) => (
+          <div class="rounded-xl border border-neutral-200 bg-white p-5">
+            <dt class="text-xs font-semibold tracking-wider text-neutral-950 uppercase">
+              {campo.label}
+            </dt>
+            <dd class="mt-3 text-sm leading-relaxed text-neutral-700">{campo.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}

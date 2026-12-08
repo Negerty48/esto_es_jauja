@@ -1,0 +1,40 @@
+---
+interface Props {
+  titulo: string;
+  youtubeId?: string;
+  imagenPortada: string;
+  localidad: string;
+}
+
+const { titulo, youtubeId, imagenPortada, localidad } = Astro.props;
+const cleanYoutubeId = youtubeId?.trim();
+// Regla crítica: nunca incluir autoplay=1 para contabilizar correctamente las visualizaciones en YouTube.
+const embedSrc = cleanYoutubeId
+  ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cleanYoutubeId)}?rel=0&modestbranding=1`
+  : undefined;
+---
+
+<section aria-label={`Vídeo documental de ${titulo}`} class="w-full border-b border-neutral-200 bg-neutral-950">
+  <div class="mx-auto max-w-6xl px-0 sm:px-6 lg:px-8">
+    <div class="relative aspect-video w-full overflow-hidden bg-neutral-900 sm:my-8 sm:rounded-xl sm:border sm:border-neutral-800">
+      {embedSrc ? (
+        <iframe
+          src={embedSrc}
+          title={`Documental: ${titulo} (${localidad})`}
+          class="h-full w-full border-0"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        />
+      ) : (
+        <img
+          src={imagenPortada}
+          alt={`Fotografía principal de ${titulo} en ${localidad}`}
+          class="h-full w-full object-cover"
+          loading="eager"
+          decoding="async"
+        />
+      )}
+    </div>
+  </div>
+</section>

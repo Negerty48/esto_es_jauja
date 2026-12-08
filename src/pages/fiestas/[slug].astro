@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import FiestaLayout from '../../layouts/FiestaLayout.astro';
+import CitaDestacada from '../../components/entrada/CitaDestacada.astro';
+
+export async function getStaticPaths() {
+  const fiestasPublicadas = await getCollection(
+    'fiestas',
+    ({ data }) => data.estado === 'publicada'
+  );
+
+  return fiestasPublicadas.map((fiesta) => ({
+    params: { slug: fiesta.id },
+    props: { fiesta },
+  }));
+}
+
+interface Props {
+  fiesta: CollectionEntry<'fiestas'>;
+}
+
+const { fiesta } = Astro.props;
+const { Content } = await render(fiesta);
+---
+
+<FiestaLayout fiesta={fiesta.data}>
+  <Content components={{ CitaDestacada }} />
+</FiestaLayout>

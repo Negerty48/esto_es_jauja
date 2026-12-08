@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MapaRuta from '../components/mapa/MapaRuta.astro';
+import EstadoBadge from '../components/common/EstadoBadge.astro';
+
+const fiestas = await getCollection('fiestas');
+const fiestasOrdenadas = [...fiestas].sort(
+  (a, b) => a.data.fecha.getTime() - b.data.fecha.getTime()
+);
+
+const totalKm = fiestas.reduce((acc, f) => acc + f.data.km_recorridos, 0);
+const totalPublicadas = fiestas.filter((f) => f.data.estado === 'publicada').length;
+const totalMontaje = fiestas.filter((f) => f.data.estado === 'en-montaje').length;
+const totalProximas = fiestas.filter((f) => f.data.estado === 'proxima').length;
+
+const dateFormatter = new Intl.DateTimeFormat('es-ES', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title="Mapa de Ruta"
+  description="Mapa interactivo con todas las fiestas documentadas, en montaje y próximas paradas del proyecto."
+>
+  <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+    <div class="flex flex-col gap-6 border-b border-neutral-200 pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div class="min-w-0 max-w-xl">
+        <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+          Cartografía del viaje
+        </p>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">
+          Mapa de Ruta
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+          Explora geográficamente cada parada del archivo documental. Pulsa sobre cualquier marcador
+          para ver la ficha rápida y acceder a las entradas publicadas.
+        </p>
+      </div>
+
+      <dl class="grid shrink-0 grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-[repeat(4,max-content)] sm:gap-x-7">
+        <div class="border-l border-neutral-200 pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+            Publicadas
+          </dt>
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+            {totalPublicadas}
+          </dd>
+        </div>
+        <div class="border-l border-neutral-200 pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+            En montaje
+          </dt>
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+            {totalMontaje}
+          </dd>
+        </div>
+        <div class="border-l border-neutral-200 pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+            Próximas
+          </dt>
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+            {totalProximas}
+          </dd>
+        </div>
+        <div class="border-l border-neutral-200 pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+            Recorridos
+          </dt>
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+            {totalKm.toLocaleString('es-ES')} km
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="mt-8">
+      <MapaRuta fiestas={fiestas} variant="full" />
+    </div>
+
+    {/* Índice accesible de paradas */}
+    <div class="mt-14">
+      <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
+        <h2 class="text-lg font-semibold tracking-tight text-neutral-950">
+          Índice de paradas ({fiestasOrdenadas.length})
+        </h2>
+        <span class="text-xs text-neutral-500">Orden cronológico</span>
+      </div>
+
+      <ul class="divide-y divide-neutral-200">
+        {fiestasOrdenadas.map((fiesta) => {
+          const isPublicada = fiesta.data.estado === 'publicada';
+          return (
+            <li class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex flex-wrap items-center gap-3">
+                <EstadoBadge estado={fiesta.data.estado} />
+                <div>
+                  <p class="text-sm font-semibold text-neutral-950">{fiesta.data.titulo}</p>
+                  <p class="text-xs text-neutral-500">
+                    {fiesta.data.localidad} · {dateFormatter.format(fiesta.data.fecha)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 text-xs">
+                <span class="font-mono text-neutral-400">
+                  {fiesta.data.coordenadas.lat.toFixed(2)}, {fiesta.data.coordenadas.lng.toFixed(2)}
+                </span>
+                {isPublicada ? (
+                  <a
+                    href={`/fiestas/${fiesta.id}`}
+                    class="font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-950"
+                  >
+                    Ver entrada →
+                  </a>
+                ) : (
+                  <span class="text-neutral-400">
+                    {fiesta.data.estado === 'en-montaje' ? 'En producción' : 'En agenda'}
+                  </span>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

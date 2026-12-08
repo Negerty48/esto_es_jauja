@@ -1,0 +1,153 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EstadoBadge from '../common/EstadoBadge.astro';
+
+interface Props {
+  fiesta: CollectionEntry<'fiestas'>;
+}
+
+const { fiesta } = Astro.props;
+const {
+  titulo,
+  estado,
+  fecha,
+  localidad,
+  km_recorridos,
+  categoria_patrimonial,
+  resumen,
+  imagen_portada,
+} = fiesta.data;
+
+const isPublicada = estado === 'publicada';
+const fechaFormateada = new Intl.DateTimeFormat('es-ES', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+}).format(fecha);
+
+const noticeId = `aviso-produccion-${fiesta.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+const noticeText =
+  estado === 'en-montaje'
+    ? 'En producción: el rodaje ya está hecho y estamos montando el documental y la crónica.'
+    : 'Próxima parada en ruta: todavía no hemos documentado esta fiesta.';
+---
+
+<article
+  data-estado={estado}
+  class="group flex h-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white transition-colors hover:border-neutral-400"
+>
+  {isPublicada ? (
+    <a
+      href={`/fiestas/${fiesta.id}`}
+      class="flex h-full flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-inset"
+    >
+      <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
+        <img
+          src={imagen_portada}
+          alt={`Imagen de portada de ${titulo} en ${localidad}`}
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="absolute top-3 left-3">
+          <EstadoBadge estado={estado} />
+        </div>
+      </div>
+
+      <div class="flex flex-1 flex-col p-5">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500">
+          <span>{localidad}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={fecha.toISOString().slice(0, 10)}>{fechaFormateada}</time>
+        </div>
+
+        <h3 class="mt-2 text-lg font-semibold tracking-tight text-neutral-950 group-hover:underline group-hover:underline-offset-4">
+          {titulo}
+        </h3>
+
+        {categoria_patrimonial && (
+          <p class="mt-1 text-xs font-medium text-neutral-600">{categoria_patrimonial}</p>
+        )}
+
+        <p class="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-600">
+          {resumen}
+        </p>
+
+        <div class="mt-5 flex items-center justify-between border-t border-neutral-100 pt-4 text-xs">
+          <span class="font-semibold text-neutral-950">Leer crónica y ver documental</span>
+          <span
+            class="transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            →
+          </span>
+        </div>
+      </div>
+    </a>
+  ) : (
+    <div class="flex h-full flex-col">
+      <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
+        <img
+          src={imagen_portada}
+          alt={`Vista previa de ${titulo} en ${localidad}`}
+          class:list={[
+            'h-full w-full object-cover',
+            estado === 'proxima' ? 'grayscale-[45%] opacity-90' : 'grayscale-[15%]',
+          ]}
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="absolute top-3 left-3">
+          <EstadoBadge estado={estado} />
+        </div>
+      </div>
+
+      <div class="flex flex-1 flex-col p-5">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500">
+          <span>{localidad}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={fecha.toISOString().slice(0, 10)}>{fechaFormateada}</time>
+        </div>
+
+        <h3 class="mt-2 text-lg font-semibold tracking-tight text-neutral-950">{titulo}</h3>
+
+        {categoria_patrimonial && (
+          <p class="mt-1 text-xs font-medium text-neutral-600">{categoria_patrimonial}</p>
+        )}
+
+        <p class="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-600">
+          {resumen}
+        </p>
+
+        <div class="mt-5 border-t border-neutral-100 pt-4">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            {km_recorridos > 0 ? (
+              <span class="text-neutral-500">{km_recorridos.toLocaleString('es-ES')} km recorridos</span>
+            ) : (
+              <span class="text-neutral-500">Pendiente de rodaje</span>
+            )}
+            <button
+              type="button"
+              data-production-toggle
+              aria-expanded="false"
+              aria-controls={noticeId}
+              class="cursor-pointer font-medium text-neutral-700 underline decoration-neutral-300 underline-offset-4 transition-colors hover:text-neutral-950 hover:decoration-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+            >
+              {estado === 'en-montaje' ? 'Estado: en montaje' : 'Ver disponibilidad'}
+            </button>
+          </div>
+
+          <p
+            id={noticeId}
+            role="status"
+            aria-live="polite"
+            hidden
+            class="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-xs leading-relaxed text-neutral-700"
+          >
+            {noticeText}
+          </p>
+        </div>
+      </div>
+    </div>
+  )}
+</article>

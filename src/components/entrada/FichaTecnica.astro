@@ -1,0 +1,85 @@
+---
+import type { FiestaData } from '../../content.config';
+import EstadoBadge from '../common/EstadoBadge.astro';
+
+interface Props {
+  fiesta: FiestaData;
+}
+
+const { fiesta } = Astro.props;
+const {
+  titulo,
+  estado,
+  fecha,
+  localidad,
+  categoria_patrimonial,
+  resumen,
+  km_recorridos,
+} = fiesta;
+
+const fechaLarga = new Intl.DateTimeFormat('es-ES', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(fecha);
+---
+
+<header class="mx-auto max-w-3xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <a
+      href="/"
+      class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Volver al archivo</span>
+    </a>
+
+    <EstadoBadge estado={estado} size="md" />
+  </div>
+
+  <h1 class="mt-6 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl lg:text-5xl">
+    {titulo}
+  </h1>
+
+  <p class="mt-5 text-lg leading-relaxed text-neutral-700 sm:text-xl">
+    {resumen}
+  </p>
+
+  <dl class="mt-8 grid grid-cols-1 gap-4 border-y border-neutral-200 py-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+        Localidad
+      </dt>
+      <dd class="mt-1 font-medium text-neutral-950">{localidad}</dd>
+    </div>
+
+    <div>
+      <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+        Fecha
+      </dt>
+      <dd class="mt-1 font-medium text-neutral-950">
+        <time datetime={fecha.toISOString().slice(0, 10)}>{fechaLarga}</time>
+      </dd>
+    </div>
+
+    {categoria_patrimonial && (
+      <div class="sm:col-span-2 lg:col-span-1">
+        <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+          Reconocimiento
+        </dt>
+        <dd class="mt-1 font-medium text-neutral-950">{categoria_patrimonial}</dd>
+      </div>
+    )}
+
+    {km_recorridos > 0 && (
+      <div>
+        <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+          Ruta recorrida
+        </dt>
+        <dd class="mt-1 font-medium text-neutral-950">
+          {km_recorridos.toLocaleString('es-ES')} km
+        </dd>
+      </div>
+    )}
+  </dl>
+</header>

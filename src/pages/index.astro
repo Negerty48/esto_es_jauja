@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroBanner from '../components/home/HeroBanner.astro';
+import TimelineEstados from '../components/home/TimelineEstados.astro';
+
+const fiestas = await getCollection('fiestas');
+---
+
+<BaseLayout>
+  <HeroBanner fiestas={fiestas} />
+  <TimelineEstados fiestas={fiestas} />
+</BaseLayout>
