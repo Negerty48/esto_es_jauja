@@ -17,14 +17,11 @@ const totalPadded = String(items.length).padStart(2, '0');
     aria-labelledby="carrusel-tecnico-titulo"
     class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16"
   >
-    <div class="flex flex-col gap-2 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <div class="flex flex-col gap-2 border-b border-borde pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-          Fotografía y detrás de cámaras
-        </p>
         <h2
           id="carrusel-tecnico-titulo"
-          class="mt-1.5 text-2xl font-semibold tracking-tight text-neutral-950"
+          class="text-2xl font-semibold tracking-tight text-panuelo"
         >
           Galería y apuntes técnicos
         </h2>
@@ -35,7 +32,7 @@ const totalPadded = String(items.length).padStart(2, '0');
           <span
             data-carrusel-counter
             aria-live="polite"
-            class="font-mono text-xs text-neutral-600"
+            class="font-mono text-xs text-tinta-suave"
           >
             01 / {totalPadded}
           </span>
@@ -44,7 +41,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               type="button"
               data-carrusel-prev
               aria-label="Fotografía anterior"
-              class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-900 transition-colors hover:border-neutral-950 hover:bg-neutral-950 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+              class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-borde-fuerte bg-papel text-panuelo transition-colors hover:border-panuelo hover:bg-panuelo hover:text-papel focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-2"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
@@ -54,7 +51,7 @@ const totalPadded = String(items.length).padStart(2, '0');
               type="button"
               data-carrusel-next
               aria-label="Fotografía siguiente"
-              class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-900 transition-colors hover:border-neutral-950 hover:bg-neutral-950 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+              class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-borde-fuerte bg-papel text-panuelo transition-colors hover:border-panuelo hover:bg-panuelo hover:text-papel focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-2"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
@@ -71,16 +68,16 @@ const totalPadded = String(items.length).padStart(2, '0');
       tabindex="0"
       aria-roledescription="carousel"
       aria-label={`Galería fotográfica técnica de ${tituloFiesta}`}
-      class="mt-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-4"
+      class="mt-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-4"
     >
-      <div class="overflow-hidden rounded-xl border border-neutral-200 bg-white">
+      <div class="overflow-hidden rounded-xl border border-borde bg-papel">
         {items.map((item, index) => (
           <figure
             data-carrusel-slide={index}
             hidden={index !== 0}
             class="flex flex-col"
           >
-            <div class="relative aspect-[3/2] w-full overflow-hidden bg-neutral-100">
+            <div class="relative aspect-[3/2] w-full overflow-hidden bg-marfil-suave">
               <img
                 src={item.imagen}
                 alt={`${tituloFiesta} — fotografía ${index + 1} de ${items.length}: ${item.descripcion}`}
@@ -92,18 +89,18 @@ const totalPadded = String(items.length).padStart(2, '0');
 
             <figcaption class="grid gap-5 p-5 sm:p-6 md:grid-cols-12 md:items-start">
               <div class="min-w-0 md:col-span-7">
-                <p class="text-[11px] font-semibold tracking-[0.16em] text-neutral-500 uppercase">
+                <p class="text-[11px] font-semibold tracking-[0.16em] text-teja uppercase">
                   En la escena
                 </p>
-                <p class="mt-2 text-sm leading-relaxed text-neutral-800 sm:text-base">
+                <p class="mt-2 text-sm leading-relaxed text-tinta-suave sm:text-base">
                   {item.descripcion}
                 </p>
               </div>
 
-              <div class="min-w-0 rounded-lg border border-neutral-200 bg-neutral-50 p-4 md:col-span-5">
-                <div class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-neutral-600 uppercase">
+              <div class="min-w-0 rounded-lg border border-borde bg-marfil-suave/70 p-4 md:col-span-5">
+                <div class="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-panuelo uppercase">
                   <svg
-                    class="h-3.5 w-3.5 text-neutral-500"
+                    class="h-3.5 w-3.5 text-panuelo"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -117,7 +114,7 @@ const totalPadded = String(items.length).padStart(2, '0');
                   </svg>
                   <span>Datos técnicos</span>
                 </div>
-                <p class="mt-2 font-mono text-xs leading-relaxed text-neutral-800">
+                <p class="mt-2 font-mono text-xs leading-relaxed text-tinta">
                   {item.datos_tecnicos}
                 </p>
               </div>
@@ -140,10 +137,10 @@ const totalPadded = String(items.length).padStart(2, '0');
               aria-selected={index === 0 ? 'true' : 'false'}
               aria-label={`Ver fotografía ${index + 1} de ${items.length}`}
               class:list={[
-                'group relative h-12 w-18 cursor-pointer overflow-hidden rounded-md border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 sm:h-14 sm:w-20',
+                'group relative h-12 w-18 cursor-pointer overflow-hidden rounded-md border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-2 sm:h-14 sm:w-20',
                 index === 0
-                  ? 'border-neutral-950 opacity-100 ring-1 ring-neutral-950'
-                  : 'border-neutral-200 opacity-55 hover:opacity-90',
+                  ? 'border-panuelo opacity-100 ring-1 ring-panuelo'
+                  : 'border-borde opacity-55 hover:opacity-90',
               ]}
             >
               <img
@@ -178,8 +175,8 @@ const totalPadded = String(items.length).padStart(2, '0');
     const total = slides.length;
     const totalPadded = String(total).padStart(2, '0');
 
-    const activeThumbClasses = ['border-neutral-950', 'opacity-100', 'ring-1', 'ring-neutral-950'];
-    const inactiveThumbClasses = ['border-neutral-200', 'opacity-55', 'hover:opacity-90'];
+    const activeThumbClasses = ['border-panuelo', 'opacity-100', 'ring-1', 'ring-panuelo'];
+    const inactiveThumbClasses = ['border-borde', 'opacity-55', 'hover:opacity-90'];
 
     const goTo = (index: number) => {
       current = (index + total) % total;

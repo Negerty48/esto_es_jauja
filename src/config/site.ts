@@ -1,8 +1,30 @@
+export interface EquipoItem {
+  nombre: string;
+  uso: string;
+  nota: string;
+}
+
+export interface EquipoCategoria {
+  categoria: string;
+  elementos: EquipoItem[];
+}
+
+export interface HeroFoto {
+  /** Ruta en `public/` de la fotografía (ideal en vertical 3:4 / 4:5 para el díptico de portada). */
+  src: string;
+  /** Descripción accesible de la escena. */
+  alt: string;
+  /** Punto focal CSS (`object-position`), útil para ajustar el encuadre (ej. '50% 60%'). */
+  posicion?: string;
+}
+
 export const siteConfig = {
-  nombre: 'Proyecto Patrimonio',
-  lema: 'Archivo documental de fiestas, rituales y memoria viva',
+  nombre: 'Esto es Jauja',
+  lema: 'Archivo documental independiente de fiestas, rituales y patrimonio inmaterial',
+  descripcionBreve:
+    'Recorremos la España rural por carretera para documentar fiestas tradicionales, ritos populares y memoria viva antes de que caigan en el olvido.',
   descripcion:
-    'Blog documental independiente que recorre y registra fiestas tradicionales y patrimonio cultural inmaterial, combinando cine documental, fotografía técnica y cuaderno de campo.',
+    'Esto es Jauja es un archivo documental independiente que recorre la España rural para registrar fiestas tradicionales, rituales populares y patrimonio cultural inmaterial mediante cine documental, fotografía técnica y cuaderno de campo.',
   idioma: 'es-ES',
   /** URL pública de producción (opcional hasta configurar dominio en Cloudflare Pages, ej. 'https://proyectopatrimonio.pages.dev'). */
   url: 'https://proyectopatrimonio.pages.dev',
@@ -10,13 +32,31 @@ export const siteConfig = {
   ogImageDefault: '/media/fiestas/ejemplo-publicada-portada.svg',
   hero: {
     /** Ruta opcional en `public/` para el logotipo unificado (ej. '/media/logo.svg'). Si está vacío se usa el logotipo tipográfico. */
-    logoPath: '',
-    /** Ruta opcional en `public/` para el vídeo panorámico en bucle sin sonido (ej. '/media/hero-loop.mp4'). Si está vacío se usa el mosaico fotográfico. */
+    logoPath: '/media/logo.png',
+    /** Ruta opcional en `public/` para el vídeo panorámico en bucle sin sonido (ej. '/media/hero-loop.mp4'). Si está vacío se muestran las fotografías de portada. */
     videoPath: '',
     /** Póster opcional para el vídeo mientras carga (ej. '/media/hero-poster.jpg'). */
     videoPosterPath: '',
-    /** Etiqueta superior discreta sobre el logotipo. */
-    eyebrow: 'Documental · Patrimonio Inmaterial',
+    /** Etiqueta superior opcional sobre el logotipo. Vacía para no mostrar texto redundante. */
+    eyebrow: '',
+    /** Fotografías mostradas juntas en la portada (si está vacío, usa las portadas de las fiestas). */
+    fotos: [
+      {
+        src: '/media/fiestas/sanfermin.webp',
+        alt: 'Comparsa de gigantes y cabezudos avanzando por una calle abarrotada durante San Fermín',
+        posicion: '50% 55%',
+      },
+      {
+        src: '/media/fiestas/virgen-de-la-antigua.webp',
+        alt: 'Ermita de Nuestra Señora de la Antigua iluminada bajo los fuegos artificiales nocturnos',
+        posicion: '50% 55%',
+      },
+      {
+        src: '/media/fiestas/jarramplas.webp',
+        alt: 'Jarramplas con su máscara cornuda, traje de cintas de colores y tamboril',
+        posicion: '50% 25%',
+      },
+    ] as HeroFoto[],
   },
   redes: {
     youtube: 'https://www.youtube.com/@tu-canal',
@@ -42,7 +82,7 @@ export const siteConfig = {
       factorCo2KgPorKm: 0.12,
       /** Absorción media anual estimada de un árbol autóctono adulto (kg de CO₂ / año). */
       kgCo2PorArbolAnual: 22,
-      /** Objetivo anual de compensación del proyecto (ajustable cada temporada). */
+      /** Objetivo anual de compensación del proyecto (se activará como cierre de temporada). */
       objetivoAnual: {
         temporada: '2027',
         arbolesObjetivo: 25,
@@ -53,67 +93,7 @@ export const siteConfig = {
         kgBasuralezaRecogidos: 0,
       },
     },
-    equipo: [
-      {
-        categoria: 'Cámara y ópticas',
-        elementos: [
-          {
-            nombre: 'Cuerpo mirrorless Full Frame (ej. Sony A7 IV)',
-            uso: 'Grabación 4K 10-bit y fotografía documental en baja luz',
-            nota: 'Doble ranura SD para respaldo simultáneo sobre el terreno.',
-          },
-          {
-            nombre: 'Ópticas fijas luminosas (24mm, 35mm y 85mm f/1.8–f/2.8)',
-            uso: 'Plano general de calle, crónica cercana y retratos sin flash',
-            nota: 'Permiten trabajar de noche junto a hogueras o procesiones sin alterar la escena.',
-          },
-          {
-            nombre: 'Filtros ND variables y polarizador circular',
-            uso: 'Control de exposición en exteriores con luz dura',
-            nota: 'Imprescindibles para mantener velocidad de obturación cinematográfica a pleno día.',
-          },
-        ],
-      },
-      {
-        categoria: 'Sonido de campo',
-        elementos: [
-          {
-            nombre: 'Grabadora portátil de 32 bits flotantes',
-            uso: 'Paisajes sonoros, campanas, dulzainas y música tradicional',
-            nota: 'Evita saturaciones inesperadas en cohetes, tambores o cencerros.',
-          },
-          {
-            nombre: 'Micrófono direccional (shotgun) + antiviento de pelo',
-            uso: 'Ambiente controlado y seguimiento en movimiento',
-            nota: 'Montado sobre zapata o pértiga compacta según el entorno.',
-          },
-          {
-            nombre: 'Micrófonos de solapa inalámbricos',
-            uso: 'Entrevistas a vecinos, artesanos y miembros de cofradías',
-            nota: 'Discretos y rápidos de colocar para conversaciones naturales.',
-          },
-        ],
-      },
-      {
-        categoria: 'Estabilización y campo',
-        elementos: [
-          {
-            nombre: 'Trípode ligero de carbono con rótula fluida',
-            uso: 'Entrevistas reposadas y planos fijos de observación',
-            nota: 'Compacto para desplazarse a pie por calles estrechas y caminos rurales.',
-          },
-          {
-            nombre: 'Estabilizador / rig ligero de mano',
-            uso: 'Seguimiento ágil dentro de pasacalles y danzas',
-            nota: 'Priorizando discreción para no interponerse en el ritual.',
-          },
-          {
-            nombre: 'Baterías externas, SSD NVMe y cuaderno físico',
-            uso: 'Autonomía eléctrica en coche y doble copia diaria de material',
-            nota: 'Notas de campo manuscritas con nombres, horarios y datos de contexto.',
-          },
-        ],
-      },
-    ],
+    /** Lista de equipo de grabación (pendiente de completar cuando esté definido el equipo definitivo). */
+    equipo: [] as EquipoCategoria[],
   },
 } as const;

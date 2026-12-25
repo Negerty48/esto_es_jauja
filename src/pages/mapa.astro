@@ -26,50 +26,47 @@ const dateFormatter = new Intl.DateTimeFormat('es-ES', {
   description="Mapa interactivo con todas las fiestas documentadas, en montaje y próximas paradas del proyecto."
 >
   <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
-    <div class="flex flex-col gap-6 border-b border-neutral-200 pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+    <div class="flex flex-col gap-6 border-b border-borde pb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
       <div class="min-w-0 max-w-xl">
-        <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-          Cartografía del viaje
-        </p>
-        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">
+        <h1 class="text-3xl font-semibold tracking-tight text-panuelo sm:text-4xl">
           Mapa de Ruta
         </h1>
-        <p class="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+        <p class="mt-3 text-sm leading-relaxed text-tinta-suave sm:text-base">
           Explora geográficamente cada parada del archivo documental. Pulsa sobre cualquier marcador
           para ver la ficha rápida y acceder a las entradas publicadas.
         </p>
       </div>
 
       <dl class="grid shrink-0 grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-[repeat(4,max-content)] sm:gap-x-7">
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+        <div class="border-l border-borde-fuerte pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-tinta-tenue uppercase">
             Publicadas
           </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-panuelo">
             {totalPublicadas}
           </dd>
         </div>
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+        <div class="border-l border-borde-fuerte pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-tinta-tenue uppercase">
             En montaje
           </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-panuelo">
             {totalMontaje}
           </dd>
         </div>
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+        <div class="border-l border-borde-fuerte pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-tinta-tenue uppercase">
             Próximas
           </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-panuelo">
             {totalProximas}
           </dd>
         </div>
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
+        <div class="border-l border-borde-fuerte pl-3.5">
+          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-tinta-tenue uppercase">
             Recorridos
           </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
+          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-panuelo">
             {totalKm.toLocaleString('es-ES')} km
           </dd>
         </div>
@@ -82,14 +79,14 @@ const dateFormatter = new Intl.DateTimeFormat('es-ES', {
 
     {/* Índice accesible de paradas */}
     <div class="mt-14">
-      <div class="flex items-baseline justify-between border-b border-neutral-200 pb-4">
-        <h2 class="text-lg font-semibold tracking-tight text-neutral-950">
+      <div class="flex items-baseline justify-between border-b border-borde pb-4">
+        <h2 class="text-lg font-semibold tracking-tight text-panuelo">
           Índice de paradas ({fiestasOrdenadas.length})
         </h2>
-        <span class="text-xs text-neutral-500">Orden cronológico</span>
+        <span class="text-xs text-tinta-tenue">Orden cronológico</span>
       </div>
 
-      <ul class="divide-y divide-neutral-200">
+      <ul class="divide-y divide-borde">
         {fiestasOrdenadas.map((fiesta) => {
           const isPublicada = fiesta.data.estado === 'publicada';
           return (
@@ -97,26 +94,23 @@ const dateFormatter = new Intl.DateTimeFormat('es-ES', {
               <div class="flex flex-wrap items-center gap-3">
                 <EstadoBadge estado={fiesta.data.estado} />
                 <div>
-                  <p class="text-sm font-semibold text-neutral-950">{fiesta.data.titulo}</p>
-                  <p class="text-xs text-neutral-500">
+                  <p class="text-sm font-semibold text-tinta">{fiesta.data.titulo}</p>
+                  <p class="text-xs text-tinta-tenue">
                     {fiesta.data.localidad} · {dateFormatter.format(fiesta.data.fecha)}
                   </p>
                 </div>
               </div>
 
               <div class="flex items-center gap-4 text-xs">
-                <span class="font-mono text-neutral-400">
-                  {fiesta.data.coordenadas.lat.toFixed(2)}, {fiesta.data.coordenadas.lng.toFixed(2)}
-                </span>
                 {isPublicada ? (
                   <a
                     href={`/fiestas/${fiesta.id}`}
-                    class="font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-950"
+                    class="font-semibold text-panuelo underline decoration-panuelo-claro/60 underline-offset-4 transition-colors hover:text-panuelo-claro hover:decoration-ocre"
                   >
                     Ver entrada →
                   </a>
                 ) : (
-                  <span class="text-neutral-400">
+                  <span class="text-tinta-tenue">
                     {fiesta.data.estado === 'en-montaje' ? 'En producción' : 'En agenda'}
                   </span>
                 )}

@@ -6,14 +6,14 @@ interface Props {
 const { autor } = Astro.props;
 ---
 
-<figure class="not-prose my-10 border-l-2 border-neutral-950 bg-neutral-50/70 py-5 pr-6 pl-6 sm:my-12 sm:py-6 sm:pr-8 sm:pl-8">
-  <blockquote class="text-lg leading-relaxed font-normal text-neutral-900 italic sm:text-xl">
-    <span class="mr-1 font-serif text-2xl leading-none text-neutral-400 not-italic" aria-hidden="true">“</span>
+<figure class="not-prose my-10 border-l-2 border-teja bg-marfil-suave/70 py-5 pr-6 pl-6 sm:my-12 sm:py-6 sm:pr-8 sm:pl-8">
+  <blockquote class="text-lg leading-relaxed font-normal text-tinta italic sm:text-xl">
+    <span class="mr-1 font-serif text-2xl leading-none text-ocre not-italic" aria-hidden="true">“</span>
     <span class="[&>p]:inline"><slot /></span>
-    <span class="ml-0.5 font-serif text-2xl leading-none text-neutral-400 not-italic" aria-hidden="true">”</span>
+    <span class="ml-0.5 font-serif text-2xl leading-none text-ocre not-italic" aria-hidden="true">”</span>
   </blockquote>
   {autor && (
-    <figcaption class="mt-3 text-xs font-medium tracking-wide text-neutral-600 uppercase">
+    <figcaption class="mt-3 text-xs font-medium tracking-wide text-tinta-suave uppercase">
       — {autor}
     </figcaption>
   )}

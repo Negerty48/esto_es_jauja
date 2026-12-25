@@ -60,15 +60,12 @@ const filtros: Array<{ value: 'todas' | EstadoFiesta; label: string; count: numb
 
 <section id="ruta-documental" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20 lg:px-8">
   {/* Cabecera de la línea temporal y filtros por estado */}
-  <div class="flex flex-col gap-6 border-b border-neutral-200 pb-8 md:flex-row md:items-end md:justify-between">
+  <div class="flex flex-col gap-6 border-b border-borde pb-8 md:flex-row md:items-end md:justify-between">
     <div class="max-w-xl">
-      <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+      <h2 class="text-2xl font-semibold tracking-tight text-panuelo sm:text-3xl">
         Diario de ruta
-      </p>
-      <h2 class="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl">
-        Estado del archivo documental
       </h2>
-      <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+      <p class="mt-2 text-sm leading-relaxed text-tinta-suave">
         Seguimiento abierto de cada parada del viaje: desde la planificación inicial hasta la
         publicación completa del documental y su cuaderno de campo.
       </p>
@@ -86,10 +83,10 @@ const filtros: Array<{ value: 'todas' | EstadoFiesta; label: string; count: numb
           data-filter-value={filtro.value}
           aria-pressed={index === 0 ? 'true' : 'false'}
           class:list={[
-            'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2',
+            'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-2 focus-visible:ring-offset-marfil',
             index === 0
-              ? 'border-neutral-950 bg-neutral-950 text-white'
-              : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 hover:text-neutral-950',
+              ? 'border-panuelo bg-panuelo text-papel'
+              : 'border-borde bg-papel text-tinta-suave hover:border-panuelo-claro hover:text-panuelo-claro',
           ]}
         >
           <span>{filtro.label}</span>
@@ -97,7 +94,7 @@ const filtros: Array<{ value: 'todas' | EstadoFiesta; label: string; count: numb
             data-filter-count
             class:list={[
               'rounded-full px-1.5 py-0.5 text-[10px] leading-none',
-              index === 0 ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-600',
+              index === 0 ? 'bg-papel/20 text-papel' : 'bg-marfil-suave text-tinta-suave',
             ]}
           >
             {filtro.count}
@@ -118,7 +115,7 @@ const filtros: Array<{ value: 'todas' | EstadoFiesta; label: string; count: numb
       >
         <h3
           id={`titulo-${seccion.id}`}
-          class="text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl"
+          class="text-xl font-semibold tracking-tight text-panuelo sm:text-2xl"
         >
           {seccion.titulo}
         </h3>
@@ -130,7 +127,7 @@ const filtros: Array<{ value: 'todas' | EstadoFiesta; label: string; count: numb
             ))}
           </div>
         ) : (
-          <p class="mt-6 rounded-xl border border-neutral-200 bg-neutral-50 px-5 py-6 text-sm text-neutral-600">
+          <p class="mt-6 rounded-xl border border-borde bg-marfil-suave/70 px-5 py-6 text-sm text-tinta-suave">
             {seccion.vacio}
           </p>
         )}
@@ -148,16 +145,16 @@ const filtros: Array<{ value: 'todas' | EstadoFiesta; label: string; count: numb
   if (filterGroup) {
     const buttons = Array.from(filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter-value]'));
 
-    const activeBtnClasses = ['border-neutral-950', 'bg-neutral-950', 'text-white'];
+    const activeBtnClasses = ['border-panuelo', 'bg-panuelo', 'text-papel'];
     const inactiveBtnClasses = [
-      'border-neutral-200',
-      'bg-white',
-      'text-neutral-700',
-      'hover:border-neutral-400',
-      'hover:text-neutral-950',
+      'border-borde',
+      'bg-papel',
+      'text-tinta-suave',
+      'hover:border-panuelo-claro',
+      'hover:text-panuelo-claro',
     ];
-    const activeCountClasses = ['bg-white/20', 'text-white'];
-    const inactiveCountClasses = ['bg-neutral-100', 'text-neutral-600'];
+    const activeCountClasses = ['bg-papel/20', 'text-papel'];
+    const inactiveCountClasses = ['bg-marfil-suave', 'text-tinta-suave'];
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {

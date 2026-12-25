@@ -55,24 +55,24 @@ const legendItems: Array<{
   count: number;
   dotClass: string;
 }> = [
-  { value: 'todas', label: 'Todas', count: counts.todas, dotClass: 'bg-neutral-950' },
+  { value: 'todas', label: 'Todas', count: counts.todas, dotClass: 'bg-panuelo' },
   {
     value: 'publicada',
     label: 'Publicadas',
     count: counts.publicada,
-    dotClass: 'bg-emerald-500 ring-2 ring-neutral-950',
+    dotClass: 'bg-bosque-claro ring-2 ring-panuelo',
   },
   {
     value: 'en-montaje',
     label: 'En montaje',
     count: counts['en-montaje'],
-    dotClass: 'bg-amber-500 ring-2 ring-neutral-600',
+    dotClass: 'bg-ocre ring-2 ring-panuelo/50',
   },
   {
     value: 'proxima',
     label: 'Próximas',
     count: counts.proxima,
-    dotClass: 'bg-white ring-2 ring-neutral-400',
+    dotClass: 'bg-papel ring-2 ring-panuelo-claro',
   },
 ];
 ---
@@ -80,10 +80,10 @@ const legendItems: Array<{
 <div
   data-mapa-ruta
   data-variant={variant}
-  class="overflow-hidden rounded-xl border border-neutral-200 bg-white"
+  class="overflow-hidden rounded-xl border border-borde bg-papel"
 >
   {/* Barra superior: leyenda interactiva y botón de encuadre */}
-  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-neutral-50/70 px-4 py-3">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borde bg-marfil-suave/70 px-4 py-3">
     <div
       role="group"
       aria-label="Filtrar marcadores del mapa por estado"
@@ -95,10 +95,10 @@ const legendItems: Array<{
           data-map-filter={item.value}
           aria-pressed={idx === 0 ? 'true' : 'false'}
           class:list={[
-            'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-1',
+            'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-1',
             idx === 0
-              ? 'border-neutral-950 bg-neutral-950 text-white'
-              : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 hover:text-neutral-950',
+              ? 'border-panuelo bg-panuelo text-papel'
+              : 'border-borde bg-papel text-tinta-suave hover:border-panuelo-claro hover:text-panuelo-claro',
           ]}
         >
           <span class:list={['h-2 w-2 rounded-full', item.dotClass]} aria-hidden="true"></span>
@@ -107,7 +107,7 @@ const legendItems: Array<{
             data-map-filter-count
             class:list={[
               'rounded-full px-1.5 py-0.5 text-[10px] leading-none',
-              idx === 0 ? 'bg-white/20 text-white' : 'bg-neutral-100 text-neutral-600',
+              idx === 0 ? 'bg-papel/20 text-papel' : 'bg-marfil-suave text-tinta-suave',
             ]}
           >
             {item.count}
@@ -120,7 +120,7 @@ const legendItems: Array<{
       type="button"
       data-map-reset
       aria-label="Centrar el mapa para ver todas las paradas visibles"
-      class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+      class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-borde bg-papel px-2.5 py-1 text-xs font-medium text-tinta-suave transition-colors hover:border-panuelo-claro hover:text-panuelo-claro focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo"
     >
       <svg
         class="h-3.5 w-3.5"
@@ -146,19 +146,19 @@ const legendItems: Array<{
       role="region"
       aria-label="Mapa interactivo de la ruta documental de fiestas"
       class:list={[
-        'z-0 w-full bg-neutral-100',
+        'z-0 w-full bg-marfil-suave',
         isCompact ? 'h-[340px] sm:h-[430px]' : 'h-[460px] sm:h-[560px] lg:h-[620px]',
       ]}
     >
       <noscript>
-        <div class="flex h-full items-center justify-center p-6 text-center text-sm text-neutral-600">
+        <div class="flex h-full items-center justify-center p-6 text-center text-sm text-tinta-suave">
           Activa JavaScript para explorar el mapa interactivo de la ruta documental.
         </div>
       </noscript>
     </div>
 
     {isCompact && (
-      <p class="border-t border-neutral-100 bg-white px-4 py-2 text-[11px] text-neutral-500">
+      <p class="border-t border-borde bg-papel px-4 py-2 text-[11px] text-tinta-suave">
         Haz clic en cualquier pin para ver la vista previa. Usa los botones + / − para hacer zoom.
       </p>
     )}
@@ -189,10 +189,11 @@ const legendItems: Array<{
 
   .mapa-ruta-popup .leaflet-popup-content-wrapper {
     border-radius: 12px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #e2dace;
+    background: #fdfbf7;
     padding: 0;
     overflow: hidden;
-    box-shadow: 0 12px 28px -8px rgb(0 0 0 / 0.2);
+    box-shadow: 0 12px 28px -8px rgb(30 77 123 / 0.2);
   }
 
   .mapa-ruta-popup .leaflet-popup-content {
@@ -208,15 +209,17 @@ const legendItems: Array<{
     height: 24px !important;
     line-height: 22px !important;
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.92) !important;
-    color: #0a0a0a !important;
+    background: rgb(253 251 247 / 0.94) !important;
+    color: #1a1a1a !important;
     font-size: 16px !important;
   }
 
   .leaflet-control-layers {
-    border: 1px solid #e5e5e5 !important;
+    border: 1px solid #e2dace !important;
     border-radius: 8px !important;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.08) !important;
+    background: #fdfbf7 !important;
+    color: #1a1a1a !important;
+    box-shadow: 0 2px 8px rgb(30 77 123 / 0.1) !important;
     font-family: inherit !important;
     font-size: 12px !important;
   }
@@ -254,29 +257,29 @@ const legendItems: Array<{
   > = {
     publicada: {
       label: 'Publicada',
-      fill: '#0a0a0a',
-      stroke: '#ffffff',
-      dot: '#10b981',
-      badgeBg: '#0a0a0a',
-      badgeText: '#ffffff',
+      fill: '#1e4d7b',
+      stroke: '#fdfbf7',
+      dot: '#52b788',
+      badgeBg: '#1e4d7b',
+      badgeText: '#fdfbf7',
       statusNote: '',
     },
     'en-montaje': {
       label: 'En montaje',
-      fill: '#404040',
-      stroke: '#ffffff',
-      dot: '#f59e0b',
-      badgeBg: '#f5f5f5',
-      badgeText: '#171717',
+      fill: '#c9332b',
+      stroke: '#fdfbf7',
+      dot: '#e86f25',
+      badgeBg: '#f6f3ec',
+      badgeText: '#1a1a1a',
       statusNote: 'Documental rodado · actualmente en montaje.',
     },
     proxima: {
       label: 'Próxima parada',
-      fill: '#ffffff',
-      stroke: '#525252',
-      dot: '#737373',
-      badgeBg: '#ffffff',
-      badgeText: '#525252',
+      fill: '#fdfbf7',
+      stroke: '#1e4d7b',
+      dot: '#4a7fb5',
+      badgeBg: '#fdfbf7',
+      badgeText: '#5c4d44',
       statusNote: 'Próxima parada confirmada en la ruta.',
     },
   };
@@ -306,12 +309,13 @@ const legendItems: Array<{
 
     const container = document.createElement('div');
     container.style.fontFamily = 'ui-sans-serif, system-ui, -apple-system, sans-serif';
-    container.style.color = '#0a0a0a';
+    container.style.color = '#1a1a1a';
+    container.style.backgroundColor = '#fdfbf7';
 
     const media = document.createElement('div');
     media.style.position = 'relative';
     media.style.aspectRatio = '16 / 9';
-    media.style.backgroundColor = '#f5f5f5';
+    media.style.backgroundColor = '#ede8dc';
     media.style.overflow = 'hidden';
 
     const img = document.createElement('img');
@@ -337,7 +341,7 @@ const legendItems: Array<{
     badge.style.borderRadius = '9999px';
     badge.style.backgroundColor = cfg.badgeBg;
     badge.style.color = cfg.badgeText;
-    badge.style.border = '1px solid #d4d4d4';
+    badge.style.border = '1px solid #c7bcae';
     media.appendChild(badge);
 
     container.appendChild(media);
@@ -349,7 +353,7 @@ const legendItems: Array<{
     meta.textContent = `${point.localidad} · ${point.fecha}`;
     meta.style.margin = '0';
     meta.style.fontSize = '11px';
-    meta.style.color = '#525252';
+    meta.style.color = '#5c4d44';
     body.appendChild(meta);
 
     const title = document.createElement('h3');
@@ -358,7 +362,7 @@ const legendItems: Array<{
     title.style.fontSize = '15px';
     title.style.fontWeight = '600';
     title.style.lineHeight = '1.3';
-    title.style.color = '#0a0a0a';
+    title.style.color = '#1e4d7b';
     body.appendChild(title);
 
     if (point.estado === 'publicada') {
@@ -369,7 +373,7 @@ const legendItems: Array<{
       link.style.marginTop = '10px';
       link.style.fontSize = '12px';
       link.style.fontWeight = '600';
-      link.style.color = '#0a0a0a';
+      link.style.color = '#c9332b';
       link.style.textDecoration = 'underline';
       link.style.textUnderlineOffset = '3px';
       body.appendChild(link);
@@ -379,7 +383,7 @@ const legendItems: Array<{
       note.style.margin = '8px 0 0';
       note.style.fontSize = '11px';
       note.style.lineHeight = '1.4';
-      note.style.color = '#737373';
+      note.style.color = '#5c4d44';
       body.appendChild(note);
     }
 
@@ -495,16 +499,16 @@ const legendItems: Array<{
       fitVisible(activeFilter);
 
       const filterButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-map-filter]'));
-      const activeBtnClasses = ['border-neutral-950', 'bg-neutral-950', 'text-white'];
+      const activeBtnClasses = ['border-panuelo', 'bg-panuelo', 'text-papel'];
       const inactiveBtnClasses = [
-        'border-neutral-200',
-        'bg-white',
-        'text-neutral-700',
-        'hover:border-neutral-400',
-        'hover:text-neutral-950',
+        'border-borde',
+        'bg-papel',
+        'text-tinta-suave',
+        'hover:border-panuelo-claro',
+        'hover:text-panuelo-claro',
       ];
-      const activeCountClasses = ['bg-white/20', 'text-white'];
-      const inactiveCountClasses = ['bg-neutral-100', 'text-neutral-600'];
+      const activeCountClasses = ['bg-papel/20', 'text-papel'];
+      const inactiveCountClasses = ['bg-marfil-suave', 'text-tinta-suave'];
 
       filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {

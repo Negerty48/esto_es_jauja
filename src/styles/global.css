@@ -2,21 +2,52 @@
 @source "../";
 @plugin "@tailwindcss/typography";
 
+@theme {
+  /* Fondo principal (60%) y superficies cálidas editoriales */
+  --color-marfil: #f6f3ec; /* Crema Papel Cálido */
+  --color-marfil-suave: #ede8dc; /* Crema Papel ligeramente más denso para cajas secundarias */
+  --color-papel: #fdfbf7; /* Blanco Hueso */
+  --color-borde: #e2dace;
+  --color-borde-fuerte: #c7bcae;
+
+  /* Tintas */
+  --color-tinta: #1a1a1a; /* Carbón Tinta */
+  --color-tinta-suave: #5c4d44; /* Pardo Toro Suave */
+  --color-tinta-tenue: #706055; /* Pardo Toro matizado con contraste AA */
+
+  /* Color estructural (30%) y azul secundario / hover */
+  --color-panuelo: #1e4d7b; /* Azul Pañuelo Profundo */
+  --color-panuelo-oscuro: #163a5e; /* Azul Pañuelo Oscuro para marcos profundos */
+  --color-panuelo-claro: #4a7fb5; /* Azul Cuadros Medio */
+
+  /* Acento principal (10%) y acento cálido / energía */
+  --color-teja: #c9332b; /* Rojo Máscara */
+  --color-teja-oscuro: #a62821; /* Rojo Máscara hover */
+  --color-ocre: #e86f25; /* Naranja Llama */
+  --color-ocre-claro: #f5a45c; /* Naranja Llama claro sobre fondos oscuros */
+
+  /* Apoyo semántico (estado publicado / impacto ambiental) */
+  --color-bosque: #2d6a4f;
+  --color-bosque-claro: #52b788;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #ffffff;
-    color: #0a0a0a;
+    background-color: var(--color-marfil);
+    color: var(--color-tinta);
   }
 
   body {
     font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--color-marfil);
+    color: var(--color-tinta);
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: #171717;
-    color: #ffffff;
+    background-color: var(--color-panuelo);
+    color: var(--color-papel);
   }
 }

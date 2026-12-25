@@ -6,31 +6,15 @@ import { siteConfig } from '../config/site';
 
 const fiestas = await getCollection('fiestas');
 
-const { factorCo2KgPorKm, kgCo2PorArbolAnual, objetivoAnual } = siteConfig.proyecto.impacto;
+const { factorCo2KgPorKm, kgCo2PorArbolAnual } = siteConfig.proyecto.impacto;
 
 const totalKm = fiestas.reduce((acc, f) => acc + (f.data.km_recorridos ?? 0), 0);
 const totalCo2Kg = totalKm * factorCo2KgPorKm;
 const arbolesEquivalentes = totalCo2Kg > 0 ? Math.ceil(totalCo2Kg / kgCo2PorArbolAnual) : 0;
 
-const totalPublicadas = fiestas.filter((f) => f.data.estado === 'publicada').length;
-const totalEnRuta = fiestas.length;
-
 const fiestasConKm = [...fiestas]
   .filter((f) => f.data.km_recorridos > 0)
   .sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime());
-
-const porcentajeArboles =
-  objetivoAnual.arbolesObjetivo > 0
-    ? Math.min(100, Math.round((objetivoAnual.arbolesPlantados / objetivoAnual.arbolesObjetivo) * 100))
-    : 0;
-
-const porcentajeBasuraleza =
-  objetivoAnual.kgBasuralezaObjetivo > 0
-    ? Math.min(
-        100,
-        Math.round((objetivoAnual.kgBasuralezaRecogidos / objetivoAnual.kgBasuralezaObjetivo) * 100)
-      )
-    : 0;
 
 const co2Formatter = new Intl.NumberFormat('es-ES', {
   minimumFractionDigits: 1,
@@ -52,92 +36,62 @@ const pilaresDocumentales = [
   {
     titulo: 'Memoria oral y contexto',
     texto:
-      'Más allá de la imagen visual, cada parada recoge conversaciones largas con vecinos, mayordomos, artesanos y músicos. Lo que no entra en el montaje final se conserva en el archivo de material inédito.',
+      'Más allá de la imagen visual, cada parada recoge conversaciones largas con vecinos, participantes, artesanos y músicos. Lo que no entra en el montaje final se conserva en el archivo de material inédito.',
   },
   {
     titulo: 'Divulgación y respeto local',
     texto:
-      'Cada ficha incluye un cuaderno de campo práctico con normas de respeto, horarios reales y recomendaciones de comercio local para que quien visite la fiesta lo haga cuidando a la comunidad que la sostiene.',
+      'Cada ficha incluye un cuaderno de campo práctico con horarios reales y recomendaciones pensadas desde el respeto para que quien visite la fiesta lo haga cuidando a la comunidad que la sostiene.',
   },
 ];
 
 const clavesCarretera = [
   {
-    etiqueta: 'Horarios reales',
-    titulo: 'Llegar antes del alba',
+    titulo: 'Horarios reales',
     texto:
-      'Muchas tradiciones comienzan con el toque de diana, el encendido de hornos o la preparación de carrozas a las cinco de la mañana. Dormir cerca del pueblo permite estar presentes desde el primer gesto.',
+      'Muchas tradiciones comienzan con el toque de diana a primera hora de la mañana y dormir cerca del pueblo permite estar presentes desde el primer gesto del rito/festejo.',
   },
   {
-    etiqueta: 'Independencia',
-    titulo: 'Coste mínimo y autonomía',
+    titulo: 'Independencia',
     texto:
-      'Viajar con lo imprescindible en el coche elimina la dependencia de patrocinios comerciales o agendas ajenas. Así podemos dedicar días enteros a fiestas pequeñas y poco mediáticas.',
+      'Viajar con lo imprescindible en el coche elimina la dependencia de variables externas, pudiendo dedicar días enteros a todo tipo de fiestas de nuestra elección, además de las que nos podáis sugerir.',
   },
   {
-    etiqueta: 'Economía cercana',
-    titulo: 'Dejar el gasto en el pueblo',
+    titulo: 'Economía cercana',
     texto:
-      'Aunque el descanso sea en ruta, el café de primera hora, la panadería, el taller o la fonda del mediodía forman parte del viaje y sostienen la vida cotidiana de la España rural.',
+      'Aunque el descanso sea en ruta, el café de primera hora, la panadería o el menú del mediodía forman parte del viaje y sostienen la vida cotidiana de la España rural.',
   },
 ];
+
+const tieneEquipo = siteConfig.proyecto.equipo.length > 0;
 ---
 
 <BaseLayout
   title="El Proyecto"
-  description="Enfoque documental y antropológico, vida en carretera, equipo de grabación y contador automático de kilómetros e impacto ambiental."
+  description="Qué es Esto es Jauja: enfoque documental y antropológico, vida en carretera, equipo de grabación e impacto ambiental."
 >
   {/* Cabecera editorial */}
   <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
-    <div class="flex flex-col gap-8 border-b border-neutral-200 pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-      <div class="min-w-0 max-w-xl">
-        <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-          Sobre el proyecto
-        </p>
-        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl lg:text-5xl">
-          Memoria viva registrada sobre el terreno
+    <div class="border-b border-borde pb-10">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl font-semibold tracking-tight text-panuelo sm:text-4xl lg:text-5xl">
+          {siteConfig.nombre}
         </h1>
-        <p class="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-          {siteConfig.nombre} nace como un archivo documental independiente para recorrer, escuchar
-          y preservar fiestas tradicionales y rituales populares antes de que el relevo generacional
-          o la prisa moderna los diluyan.
-        </p>
+        <div class="mt-5 space-y-4 text-sm leading-relaxed text-tinta-suave sm:text-base">
+          <p>
+            En el imaginario popular, decir que un lugar «es <span class="font-semibold text-panuelo">Jauja</span>»
+            evoca una tierra de abundancia, alegría y celebración compartida. Con ese nombre nace
+            este archivo documental independiente que recorre España por carretera para escuchar a
+            sus pueblos y registrar sus fiestas tradicionales y rituales —parte viva de nuestro
+            patrimonio inmaterial— tal y como se celebran hoy.
+          </p>
+          <p>
+            No pretendemos inventar ni conservar nada desde fuera —solo quienes celebran cada fiesta
+            pueden mantenerla viva—, sino dejar un testimonio honesto, abierto y riguroso de una
+            riqueza cultural enorme que a menudo pasa desapercibida fuera de su comarca.
+          </p>
+        </div>
       </div>
-
-      <dl class="grid shrink-0 grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-[repeat(4,max-content)] sm:gap-x-7">
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
-            Paradas
-          </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
-            {totalEnRuta}
-          </dd>
-        </div>
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
-            Publicadas
-          </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
-            {totalPublicadas}
-          </dd>
-        </div>
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
-            Recorridos
-          </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
-            {totalKm.toLocaleString('es-ES')} km
-          </dd>
-        </div>
-        <div class="border-l border-neutral-200 pl-3.5">
-          <dt class="whitespace-nowrap text-[11px] font-medium tracking-wider text-neutral-500 uppercase">
-            CO₂ est.
-          </dt>
-          <dd class="mt-1 whitespace-nowrap font-mono text-xl font-semibold text-neutral-950">
-            {co2Formatter.format(totalCo2Kg)} kg
-          </dd>
-        </div>
-      </dl>
     </div>
   </section>
 
@@ -148,19 +102,16 @@ const clavesCarretera = [
   >
     <div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
       <div class="min-w-0 lg:col-span-4">
-        <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-          Metodología
-        </p>
         <h2
           id="enfoque-titulo"
-          class="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl"
+          class="text-2xl font-semibold tracking-tight text-panuelo sm:text-3xl"
         >
           Enfoque documental y antropológico
         </h2>
       </div>
 
       <div class="min-w-0 space-y-8 lg:col-span-8">
-        <div class="space-y-4 text-sm leading-relaxed text-neutral-700 sm:text-base">
+        <div class="space-y-4 text-sm leading-relaxed text-tinta-suave sm:text-base">
           <p>
             Cada fiesta tradicional condensa siglos de organización comunitaria, música, oficios,
             gastronomía y relación con el territorio. Nuestro trabajo combina cine documental,
@@ -175,11 +126,11 @@ const clavesCarretera = [
           </p>
         </div>
 
-        <div class="grid gap-6 border-t border-neutral-200 pt-8 sm:grid-cols-3">
+        <div class="grid gap-6 border-t border-borde pt-8 sm:grid-cols-3">
           {pilaresDocumentales.map((pilar) => (
             <article class="space-y-2">
-              <h3 class="text-sm font-semibold text-neutral-950">{pilar.titulo}</h3>
-              <p class="text-xs leading-relaxed text-neutral-600 sm:text-sm">{pilar.texto}</p>
+              <h3 class="text-sm font-semibold text-panuelo">{pilar.titulo}</h3>
+              <p class="text-xs leading-relaxed text-tinta-suave sm:text-sm">{pilar.texto}</p>
             </article>
           ))}
         </div>
@@ -187,43 +138,35 @@ const clavesCarretera = [
     </div>
   </section>
 
-  {/* 2. Viajar y dormir en el coche */}
+  {/* 2. En la carretera */}
   <section
     aria-labelledby="carretera-titulo"
     class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24 lg:px-8"
   >
-    <div class="rounded-2xl border border-neutral-200 bg-neutral-50/70 p-6 sm:p-10 lg:p-12">
+    <div class="rounded-2xl border border-borde bg-marfil-suave/70 p-6 sm:p-10 lg:p-12">
       <div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div class="min-w-0 lg:col-span-5">
-          <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-            En la carretera
-          </p>
           <h2
             id="carretera-titulo"
-            class="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl"
+            class="text-2xl font-semibold tracking-tight text-panuelo sm:text-3xl"
           >
-            Viajar ligero y dormir en el coche
+            En la carretera
           </h2>
-          <p class="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-            Este proyecto se rueda a ras de carretera. Un turismo sencillo acondicionado con cama
-            plegable, saco térmico, batería auxiliar y cajas estancas para el equipo nos permite
-            recorrer puertos de montaña en invierno y caminos rurales en verano sin infraestructuras
-            complejas.
+          <p class="mt-4 text-sm leading-relaxed text-tinta-suave sm:text-base">
+            Este proyecto se rueda a ras de carretera. Un turismo sencillo acondicionado con un saco
+            de dormir y un par de cajones para llevar el material necesario nos ayudará a llegar a
+            los lugares más remotos y recorrerlos durante todo el año.
           </p>
-          <p class="mt-3 text-sm leading-relaxed text-neutral-600">
-            Dormir en el coche no es una pose estética: es la herramienta que hace viable un archivo
-            independiente, silencioso y libre de ataduras comerciales.
+          <p class="mt-3 text-sm leading-relaxed text-tinta-suave sm:text-base">
+            Esto nos permitirá hacer viable este archivo independiente y riguroso.
           </p>
         </div>
 
         <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1">
           {clavesCarretera.map((clave) => (
-            <article class="rounded-xl border border-neutral-200 bg-white p-5">
-              <p class="text-[10px] font-semibold tracking-[0.18em] text-neutral-400 uppercase">
-                {clave.etiqueta}
-              </p>
-              <h3 class="mt-1.5 text-sm font-semibold text-neutral-950">{clave.titulo}</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600 sm:text-sm">
+            <article class="rounded-xl border border-borde bg-papel p-5">
+              <h3 class="text-sm font-semibold text-panuelo">{clave.titulo}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-tinta-suave sm:text-sm">
                 {clave.texto}
               </p>
             </article>
@@ -238,42 +181,42 @@ const clavesCarretera = [
     aria-labelledby="equipo-titulo"
     class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24 lg:px-8"
   >
-    <div class="border-b border-neutral-200 pb-6">
-      <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-        Herramientas de campo
-      </p>
-      <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2
-          id="equipo-titulo"
-          class="text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl"
-        >
-          Equipo de grabación
-        </h2>
-        <p class="max-w-md text-xs leading-relaxed text-neutral-500 sm:text-right sm:text-sm">
-          Configuración compacta diseñada para caber en una mochila y rendir en condiciones de baja
-          luz, frío, lluvia o multitudes.
-        </p>
-      </div>
+    <div class="border-b border-borde pb-5">
+      <h2
+        id="equipo-titulo"
+        class="text-2xl font-semibold tracking-tight text-panuelo sm:text-3xl"
+      >
+        Equipo de grabación
+      </h2>
     </div>
 
-    <div class="mt-8 grid gap-6 lg:grid-cols-3">
-      {siteConfig.proyecto.equipo.map((grupo) => (
-        <div class="flex flex-col rounded-xl border border-neutral-200 bg-white p-6">
-          <h3 class="border-b border-neutral-100 pb-3 text-xs font-semibold tracking-[0.18em] text-neutral-950 uppercase">
-            {grupo.categoria}
-          </h3>
-          <ul class="mt-4 divide-y divide-neutral-100">
-            {grupo.elementos.map((item) => (
-              <li class="py-3.5 first:pt-0 last:pb-0">
-                <p class="text-sm font-semibold text-neutral-950">{item.nombre}</p>
-                <p class="mt-1 text-xs font-medium text-neutral-700">{item.uso}</p>
-                <p class="mt-1 text-xs leading-relaxed text-neutral-500">{item.nota}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+    {tieneEquipo ? (
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        {siteConfig.proyecto.equipo.map((grupo) => (
+          <div class="flex flex-col rounded-xl border border-borde bg-papel p-6">
+            <h3 class="border-b border-borde pb-3 text-xs font-semibold tracking-[0.18em] text-panuelo uppercase">
+              {grupo.categoria}
+            </h3>
+            <ul class="mt-4 divide-y divide-borde">
+              {grupo.elementos.map((item) => (
+                <li class="py-3.5 first:pt-0 last:pb-0">
+                  <p class="text-sm font-semibold text-tinta">{item.nombre}</p>
+                  <p class="mt-1 text-xs font-medium text-tinta-suave">{item.uso}</p>
+                  <p class="mt-1 text-xs leading-relaxed text-tinta-tenue">{item.nota}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="mt-8 rounded-xl border border-dashed border-borde-fuerte bg-papel/80 px-6 py-8">
+        <p class="text-sm leading-relaxed text-tinta-suave">
+          Estamos definiendo el equipo definitivo de cámara, sonido y campo. En cuanto empecemos a
+          rodar con él, publicaremos aquí el detalle completo.
+        </p>
+      </div>
+    )}
   </section>
 
   {/* 4. Panel de Impacto Ambiental (cálculo automático en build-time) */}
@@ -282,183 +225,88 @@ const clavesCarretera = [
     aria-labelledby="impacto-titulo"
     class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24 lg:px-8"
   >
-    <div class="overflow-hidden rounded-2xl border border-neutral-900 bg-neutral-950 text-white">
+    <div class="overflow-hidden rounded-2xl border border-panuelo-oscuro bg-panuelo text-marfil">
       <div class="p-6 sm:p-10 lg:p-12">
-        <div class="flex flex-col gap-4 border-b border-white/15 pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="flex flex-col gap-4 border-b border-marfil/15 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-2xl">
-            <p class="text-[11px] font-semibold tracking-[0.2em] text-emerald-400 uppercase">
-              Transparencia y huella de carbono
-            </p>
             <h2
               id="impacto-titulo"
-              class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+              class="text-2xl font-semibold tracking-tight text-marfil sm:text-3xl"
             >
-              Contador de impacto ambiental
+              Impacto ambiental
             </h2>
-            <p class="mt-3 text-sm leading-relaxed text-neutral-300">
+            <p class="mt-3 text-sm leading-relaxed text-marfil/85">
               Documentar la España rural implica hacer kilómetros por carretera. En lugar de mirar
               hacia otro lado, medimos cada desplazamiento automáticamente desde las entradas del
-              archivo para asumir y compensar nuestra huella cada temporada.
+              archivo para asumir y compensar nuestra huella medioambiental.
             </p>
           </div>
-          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-ocre-claro/40 bg-ocre/20 px-3 py-1 font-mono text-[11px] text-ocre-claro">
+            <span class="h-1.5 w-1.5 rounded-full bg-ocre-claro" aria-hidden="true"></span>
             Cálculo automático en compilación
           </span>
         </div>
 
         {/* Métricas principales calculadas automáticamente */}
         <div class="mt-8 grid gap-4 sm:grid-cols-3">
-          <div class="rounded-xl border border-white/10 bg-white/5 p-5">
-            <p class="text-[11px] font-medium tracking-wider text-neutral-400 uppercase">
+          <div class="rounded-xl border border-papel/10 bg-papel/5 p-5">
+            <p class="text-[11px] font-medium tracking-wider text-marfil/65 uppercase">
               Kilómetros acumulados
             </p>
-            <p class="mt-2 font-mono text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <p class="mt-2 font-mono text-3xl font-semibold tracking-tight text-papel sm:text-4xl">
               {totalKm.toLocaleString('es-ES')}
-              <span class="ml-1.5 text-base font-normal text-neutral-400">km</span>
+              <span class="ml-1.5 text-base font-normal text-marfil/65">km</span>
             </p>
-            <p class="mt-2 text-xs text-neutral-400">
+            <p class="mt-2 text-xs text-marfil/65">
               Suma directa de las {fiestasConKm.length}{' '}
               {fiestasConKm.length === 1 ? 'parada con desplazamiento' : 'paradas con desplazamiento'}{' '}
               registradas.
             </p>
           </div>
 
-          <div class="rounded-xl border border-white/10 bg-white/5 p-5">
-            <p class="text-[11px] font-medium tracking-wider text-neutral-400 uppercase">
+          <div class="rounded-xl border border-papel/10 bg-papel/5 p-5">
+            <p class="text-[11px] font-medium tracking-wider text-marfil/65 uppercase">
               Emisiones estimadas
             </p>
-            <p class="mt-2 font-mono text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <p class="mt-2 font-mono text-3xl font-semibold tracking-tight text-papel sm:text-4xl">
               {co2Formatter.format(totalCo2Kg)}
-              <span class="ml-1.5 text-base font-normal text-neutral-400">kg CO₂</span>
+              <span class="ml-1.5 text-base font-normal text-marfil/65">kg CO₂</span>
             </p>
-            <p class="mt-2 text-xs text-neutral-400">
-              Fórmula: <span class="font-mono text-neutral-300">km × {factorCo2KgPorKm.toFixed(2).replace('.', ',')} kg CO₂/km</span>
+            <p class="mt-2 text-xs text-marfil/65">
+              Fórmula: <span class="font-mono text-marfil/85">km × {factorCo2KgPorKm.toFixed(2).replace('.', ',')} kg CO₂/km</span>
             </p>
           </div>
 
-          <div class="rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-5">
-            <p class="text-[11px] font-medium tracking-wider text-emerald-300 uppercase">
+          <div class="rounded-xl border border-bosque-claro/30 bg-bosque/25 p-5">
+            <p class="text-[11px] font-medium tracking-wider text-bosque-claro uppercase">
               Equivalencia de absorción
             </p>
-            <p class="mt-2 font-mono text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <p class="mt-2 font-mono text-3xl font-semibold tracking-tight text-papel sm:text-4xl">
               {arbolesEquivalentes}
-              <span class="ml-1.5 text-base font-normal text-emerald-200/80">
+              <span class="ml-1.5 text-base font-normal text-marfil/80">
                 {arbolesEquivalentes === 1 ? 'árbol' : 'árboles'}
               </span>
             </p>
-            <p class="mt-2 text-xs text-emerald-200/80">
+            <p class="mt-2 text-xs text-marfil/75">
               Estimación base de {kgCo2PorArbolAnual} kg de CO₂ absorbidos por árbol autóctono al año.
             </p>
           </div>
-        </div>
-
-        {/* Objetivo de compensación anual */}
-        <div class="mt-8 grid gap-4 border-t border-white/15 pt-8 lg:grid-cols-2">
-          <article class="rounded-xl border border-white/10 bg-white/[0.03] p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="text-[11px] font-semibold tracking-[0.18em] text-emerald-400 uppercase">
-                  Compensación · Reforestación
-                </p>
-                <h3 class="mt-1.5 text-base font-semibold text-white">
-                  Plantación con especies autóctonas ({objetivoAnual.temporada})
-                </h3>
-              </div>
-              <span class="font-mono text-xs text-neutral-300">
-                {objetivoAnual.arbolesPlantados} / {objetivoAnual.arbolesObjetivo} árboles
-              </span>
-            </div>
-
-            <p class="mt-3 text-xs leading-relaxed text-neutral-300 sm:text-sm">
-              Al cierre de cada temporada apoyamos iniciativas locales de reforestación en zonas
-              rurales afectadas por incendios o despoblación, superando siempre la equivalencia de
-              emisiones generada por la ruta ({arbolesEquivalentes}{' '}
-              {arbolesEquivalentes === 1 ? 'árbol necesario' : 'árboles necesarios'} hasta hoy).
-            </p>
-
-            <div class="mt-4">
-              <div
-                role="progressbar"
-                aria-label="Progreso del objetivo anual de reforestación"
-                aria-valuemin={0}
-                aria-valuemax={objetivoAnual.arbolesObjetivo}
-                aria-valuenow={objetivoAnual.arbolesPlantados}
-                class="h-2 w-full overflow-hidden rounded-full bg-white/10"
-              >
-                <div
-                  class="h-full rounded-full bg-emerald-400 transition-all"
-                  style={`width: ${porcentajeArboles}%`}
-                />
-              </div>
-              <p class="mt-2 flex items-center justify-between text-[11px] text-neutral-400">
-                <span>Progreso temporada {objetivoAnual.temporada}</span>
-                <span class="font-mono">{porcentajeArboles}%</span>
-              </p>
-            </div>
-          </article>
-
-          <article class="rounded-xl border border-white/10 bg-white/[0.03] p-6">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="text-[11px] font-semibold tracking-[0.18em] text-emerald-400 uppercase">
-                  Acción directa · Entorno
-                </p>
-                <h3 class="mt-1.5 text-base font-semibold text-white">
-                  Recogidas de basuraleza ({objetivoAnual.temporada})
-                </h3>
-              </div>
-              <span class="font-mono text-xs text-neutral-300">
-                {objetivoAnual.kgBasuralezaRecogidos} / {objetivoAnual.kgBasuralezaObjetivo} kg
-              </span>
-            </div>
-
-            <p class="mt-3 text-xs leading-relaxed text-neutral-300 sm:text-sm">
-              Complementamos la compensación de carbono con jornadas de limpieza de residuos en
-              senderos, ermitas, riberas y entornos naturales cercanos a las fiestas documentadas
-              (meta anual: {objetivoAnual.jornadasBasuralezaObjetivo} jornadas; realizadas:{' '}
-              {objetivoAnual.jornadasBasuralezaRealizadas}).
-            </p>
-
-            <div class="mt-4">
-              <div
-                role="progressbar"
-                aria-label="Progreso del objetivo anual de recogida de basuraleza"
-                aria-valuemin={0}
-                aria-valuemax={objetivoAnual.kgBasuralezaObjetivo}
-                aria-valuenow={objetivoAnual.kgBasuralezaRecogidos}
-                class="h-2 w-full overflow-hidden rounded-full bg-white/10"
-              >
-                <div
-                  class="h-full rounded-full bg-emerald-400 transition-all"
-                  style={`width: ${porcentajeBasuraleza}%`}
-                />
-              </div>
-              <p class="mt-2 flex items-center justify-between text-[11px] text-neutral-400">
-                <span>
-                  Jornadas completadas: {objetivoAnual.jornadasBasuralezaRealizadas} /{' '}
-                  {objetivoAnual.jornadasBasuralezaObjetivo}
-                </span>
-                <span class="font-mono">{porcentajeBasuraleza}%</span>
-              </p>
-            </div>
-          </article>
         </div>
       </div>
 
       {/* Desglose automático por fiesta con km recorridos */}
       {fiestasConKm.length > 0 && (
-        <div class="border-t border-white/10 bg-white px-6 py-6 text-neutral-950 sm:px-10">
+        <div class="border-t border-papel/10 bg-papel px-6 py-6 text-tinta sm:px-10">
           <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4">
-            <h3 class="text-sm font-semibold tracking-tight text-neutral-950">
+            <h3 class="text-sm font-semibold tracking-tight text-tinta">
               Desglose automático por desplazamiento ({fiestasConKm.length})
             </h3>
-            <p class="text-xs text-neutral-500">
+            <p class="text-xs text-tinta-tenue">
               Actualizado automáticamente al añadir nuevas entradas
             </p>
           </div>
 
-          <ul class="divide-y divide-neutral-200">
+          <ul class="divide-y divide-borde">
             {fiestasConKm.map((fiesta) => {
               const km = fiesta.data.km_recorridos;
               const co2 = km * factorCo2KgPorKm;
@@ -471,25 +319,25 @@ const clavesCarretera = [
                       {isPublicada ? (
                         <a
                           href={`/fiestas/${fiesta.id}`}
-                          class="text-sm font-semibold text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-950"
+                          class="text-sm font-semibold text-panuelo underline decoration-panuelo-claro/50 underline-offset-4 transition-colors hover:text-panuelo-claro hover:decoration-ocre"
                         >
                           {fiesta.data.titulo}
                         </a>
                       ) : (
-                        <span class="text-sm font-semibold text-neutral-950">
+                        <span class="text-sm font-semibold text-tinta">
                           {fiesta.data.titulo}
                         </span>
                       )}
-                      <p class="text-xs text-neutral-500">
+                      <p class="text-xs text-tinta-tenue">
                         {fiesta.data.localidad} · {dateFormatter.format(fiesta.data.fecha)}
                       </p>
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-4 font-mono text-xs text-neutral-700">
+                  <div class="flex items-center gap-4 font-mono text-xs text-tinta-suave">
                     <span>{km.toLocaleString('es-ES')} km</span>
-                    <span class="text-neutral-300" aria-hidden="true">·</span>
-                    <span class="text-neutral-950 font-semibold">
+                    <span class="text-borde-fuerte" aria-hidden="true">·</span>
+                    <span class="font-semibold text-panuelo">
                       {co2Formatter.format(co2)} kg CO₂
                     </span>
                   </div>
@@ -499,34 +347,6 @@ const clavesCarretera = [
           </ul>
         </div>
       )}
-    </div>
-  </section>
-
-  {/* Cierre y navegación */}
-  <section class="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20 lg:px-8">
-    <div class="flex flex-col items-start justify-between gap-6 border-t border-neutral-200 pt-10 sm:flex-row sm:items-center">
-      <div>
-        <h2 class="text-lg font-semibold tracking-tight text-neutral-950">
-          ¿Quieres seguir el recorrido o proponer una fiesta?
-        </h2>
-        <p class="mt-1 text-sm text-neutral-600">
-          Explora todas las paradas en el mapa interactivo o envíanos tu sugerencia desde la portada.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a
-          href="/mapa"
-          class="inline-flex items-center justify-center rounded-full bg-neutral-950 px-5 py-2.5 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
-        >
-          Ver mapa de ruta
-        </a>
-        <a
-          href="/#ruta-documental"
-          class="inline-flex items-center justify-center rounded-full border border-neutral-300 bg-white px-5 py-2.5 text-xs font-semibold tracking-wide text-neutral-950 uppercase transition-colors hover:border-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
-        >
-          Ir al archivo
-        </a>
-      </div>
     </div>
   </section>
 </BaseLayout>

@@ -28,7 +28,7 @@ const fechaLarga = new Intl.DateTimeFormat('es-ES', {
   <div class="flex flex-wrap items-center justify-between gap-3">
     <a
       href="/"
-      class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+      class="inline-flex items-center gap-1.5 text-xs font-medium text-panuelo transition-colors hover:text-panuelo-claro focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-2"
     >
       <span aria-hidden="true">←</span>
       <span>Volver al archivo</span>
@@ -37,46 +37,50 @@ const fechaLarga = new Intl.DateTimeFormat('es-ES', {
     <EstadoBadge estado={estado} size="md" />
   </div>
 
-  <h1 class="mt-6 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl lg:text-5xl">
+  <h1 class="mt-6 text-3xl font-semibold tracking-tight text-panuelo sm:text-4xl lg:text-5xl">
     {titulo}
   </h1>
 
-  <p class="mt-5 text-lg leading-relaxed text-neutral-700 sm:text-xl">
+  <p class="mt-5 text-lg leading-relaxed text-tinta-suave sm:text-xl">
     {resumen}
   </p>
 
-  <dl class="mt-8 grid grid-cols-1 gap-4 border-y border-neutral-200 py-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+  <dl class="mt-8 grid grid-cols-1 gap-4 border-y border-borde py-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
     <div>
-      <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+      <dt class="text-[11px] font-semibold tracking-[0.15em] text-tinta-tenue uppercase">
         Localidad
       </dt>
-      <dd class="mt-1 font-medium text-neutral-950">{localidad}</dd>
+      <dd class="mt-1 font-medium text-tinta">{localidad}</dd>
     </div>
 
     <div>
-      <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+      <dt class="text-[11px] font-semibold tracking-[0.15em] text-tinta-tenue uppercase">
         Fecha
       </dt>
-      <dd class="mt-1 font-medium text-neutral-950">
+      <dd class="mt-1 font-medium text-tinta">
         <time datetime={fecha.toISOString().slice(0, 10)}>{fechaLarga}</time>
       </dd>
     </div>
 
     {categoria_patrimonial && (
       <div class="sm:col-span-2 lg:col-span-1">
-        <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+        <dt class="text-[11px] font-semibold tracking-[0.15em] text-tinta-tenue uppercase">
           Reconocimiento
         </dt>
-        <dd class="mt-1 font-medium text-neutral-950">{categoria_patrimonial}</dd>
+        <dd class="mt-1.5">
+          <span class="inline-block rounded-full border border-panuelo-claro/30 bg-panuelo-claro/10 px-2.5 py-0.5 text-xs font-medium text-panuelo">
+            {categoria_patrimonial}
+          </span>
+        </dd>
       </div>
     )}
 
     {km_recorridos > 0 && (
       <div>
-        <dt class="text-[11px] font-semibold tracking-[0.15em] text-neutral-500 uppercase">
+        <dt class="text-[11px] font-semibold tracking-[0.15em] text-tinta-tenue uppercase">
           Ruta recorrida
         </dt>
-        <dd class="mt-1 font-medium text-neutral-950">
+        <dd class="mt-1 font-medium text-tinta">
           {km_recorridos.toLocaleString('es-ES')} km
         </dd>
       </div>

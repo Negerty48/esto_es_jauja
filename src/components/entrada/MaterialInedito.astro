@@ -14,17 +14,14 @@ const hasItems = items.length > 0;
     aria-labelledby="material-inedito-titulo"
     class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16"
   >
-    <div class="border-b border-neutral-200 pb-5">
-      <p class="text-[11px] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-        Archivo complementario
-      </p>
+    <div class="border-b border-borde pb-5">
       <h2
         id="material-inedito-titulo"
-        class="mt-1.5 text-2xl font-semibold tracking-tight text-neutral-950"
+        class="text-2xl font-semibold tracking-tight text-panuelo"
       >
         Material inédito
       </h2>
-      <p class="mt-2 text-sm text-neutral-600">
+      <p class="mt-2 text-sm text-tinta-suave">
         Entrevistas íntegras, paisajes sonoros y piezas descartadas del montaje principal.
       </p>
     </div>
@@ -38,8 +35,8 @@ const hasItems = items.length > 0;
       {items.map((clip) => {
         const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(clip.youtube_id.trim())}?rel=0&modestbranding=1`;
         return (
-          <article class="flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white">
-            <div class="aspect-video w-full bg-neutral-900">
+          <article class="flex flex-col overflow-hidden rounded-xl border border-borde bg-papel">
+            <div class="aspect-video w-full bg-panuelo-oscuro">
               <iframe
                 src={embedUrl}
                 title={`Material inédito: ${clip.titulo}`}
@@ -52,10 +49,10 @@ const hasItems = items.length > 0;
             </div>
 
             <div class="flex flex-1 flex-col p-5">
-              <h3 class="text-base font-semibold tracking-tight text-neutral-950">
+              <h3 class="text-base font-semibold tracking-tight text-tinta">
                 {clip.titulo}
               </h3>
-              <p class="mt-2 text-sm leading-relaxed text-neutral-600">{clip.descripcion}</p>
+              <p class="mt-2 text-sm leading-relaxed text-tinta-suave">{clip.descripcion}</p>
             </div>
           </article>
         );
