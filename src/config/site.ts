@@ -6,7 +6,7 @@ export interface EquipoItem {
 
 export interface EquipoCategoria {
   categoria: string;
-  elementos: EquipoItem[];
+  elementos: readonly EquipoItem[];
 }
 
 export interface HeroFoto {
@@ -59,9 +59,9 @@ export const siteConfig = {
     ] as HeroFoto[],
   },
   redes: {
-    youtube: 'https://www.youtube.com/@tu-canal',
-    instagram: 'https://www.instagram.com/tu-cuenta',
-    tiktok: 'https://www.tiktok.com/@tu-cuenta',
+    youtube: 'https://youtube.com/@quique_w_jones?si=HbnWJUwuS-mdb-vJ',
+    instagram: 'https://www.instagram.com/quique.w.jones?fqnt=MWJ3a25jb3d6c3Rxcw%3D%3D&utm_source=qr',
+    tiktok: 'https://www.tiktok.com/@quique.w.jones?_r=1&_t=ZG-9Cby2G1uG0H',
   },
   tally: {
     /**
@@ -93,7 +93,38 @@ export const siteConfig = {
         kgBasuralezaRecogidos: 0,
       },
     },
-    /** Lista de equipo de grabación (pendiente de completar cuando esté definido el equipo definitivo). */
-    equipo: [] as EquipoCategoria[],
+    /** Equipo de grabación utilizado en el proyecto. */
+    equipo: [
+      {
+        categoria: 'Cámaras y óptica',
+        elementos: [
+          {
+            nombre: 'Sony α6400 + Sony E 18-135 mm f/3.5-5.6 OSS',
+            uso: 'Cámara principal para vídeo documental 4K, entrevistas y fotografía de crónica',
+            nota: 'Cuerpo APS-C compacto y sellado frente a polvo y humedad, con seguimiento ocular en tiempo real. Zoom 18-135 mm con estabilización óptica permite pasar de planos generales de calle a detalles lejanos sin cambiar de lente.'
+          },
+          {
+            nombre: 'Insta360 X5',
+            uso: 'Cámara 360° de acción para inmersión en los ritos con perspectivas dinámicas',
+            nota: 'Doble sensor de gran tamaño con modo nocturno PureVideo y estabilización FlowState con bloqueo de horizonte 360°. Permite registrar toda la escena a la vez y reencuadrar en montaje.'
+          },
+        ],
+      },
+      {
+        categoria: 'Sonido de campo',
+        elementos: [
+          {
+            nombre: 'Hollyland Lark M2',
+            uso: 'Sistema inalámbrico ultraligero para entrevistas con vecinos, protagonistas y espectadores',
+            nota: 'Transmisores tipo botón de solo 9 g con fijación magnética o de pinza que pasan casi inadvertidos en cámara. Graba audio digital con cancelación de ruido ambiental.'
+          },
+          {
+            nombre: 'Røde VideoMic GO II',
+            uso: 'Micrófono direccional sobre cámara para sonido ambiente, música y seguimiento',
+            nota: 'Cápsula que aísla la fuente frontal y rechaza el bullicio lateral. No necesita baterías y sirve también como micrófono digital para locuciones en ruta.'
+          },
+        ],
+      },
+    ] as EquipoCategoria[],
   },
 } as const;

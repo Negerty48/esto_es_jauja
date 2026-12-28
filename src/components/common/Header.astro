@@ -23,11 +23,7 @@ function isActive(href: string, path: string): boolean {
 
 <header class="sticky top-0 z-40 border-b border-borde bg-marfil/95 backdrop-blur-sm">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
-    <a
-      href="/"
-      aria-label={`Inicio · ${siteConfig.nombre}`}
-      class="inline-flex shrink-0 items-center transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-panuelo focus-visible:ring-offset-4 focus-visible:ring-offset-marfil"
-    >
+    <div class="inline-flex shrink-0 items-center">
       {hasLogo ? (
         <img
           src={siteConfig.hero.logoPath}
@@ -39,7 +35,7 @@ function isActive(href: string, path: string): boolean {
       ) : (
         <span class="text-base font-bold tracking-tight text-panuelo">{siteConfig.nombre}</span>
       )}
-    </a>
+    </div>
 
     <nav aria-label="Navegación principal">
       <ul class="flex flex-wrap items-center justify-center gap-4 sm:gap-7">

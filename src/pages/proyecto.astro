@@ -6,11 +6,10 @@ import { siteConfig } from '../config/site';
 
 const fiestas = await getCollection('fiestas');
 
-const { factorCo2KgPorKm, kgCo2PorArbolAnual } = siteConfig.proyecto.impacto;
+const { factorCo2KgPorKm } = siteConfig.proyecto.impacto;
 
 const totalKm = fiestas.reduce((acc, f) => acc + (f.data.km_recorridos ?? 0), 0);
 const totalCo2Kg = totalKm * factorCo2KgPorKm;
-const arbolesEquivalentes = totalCo2Kg > 0 ? Math.ceil(totalCo2Kg / kgCo2PorArbolAnual) : 0;
 
 const fiestasConKm = [...fiestas]
   .filter((f) => f.data.km_recorridos > 0)
@@ -82,12 +81,12 @@ const tieneEquipo = siteConfig.proyecto.equipo.length > 0;
             En el imaginario popular, decir que un lugar «es <span class="font-semibold text-panuelo">Jauja</span>»
             evoca una tierra de abundancia, alegría y celebración compartida. Con ese nombre nace
             este archivo documental independiente que recorre España por carretera para escuchar a
-            sus pueblos y registrar sus fiestas tradicionales y rituales —parte viva de nuestro
-            patrimonio inmaterial— tal y como se celebran hoy.
+            sus pueblos y registrar sus fiestas tradicionales y rituales, que son parte viva de nuestro
+            patrimonio inmaterial, tal y como se celebran hoy.
           </p>
           <p>
-            No pretendemos inventar ni conservar nada desde fuera —solo quienes celebran cada fiesta
-            pueden mantenerla viva—, sino dejar un testimonio honesto, abierto y riguroso de una
+            No pretendemos inventar ni conservar nada desde fuera, porque solo quienes celebran cada fiesta
+            pueden mantenerla viva, sino dejar un testimonio honesto, abierto y riguroso de una
             riqueza cultural enorme que a menudo pasa desapercibida fuera de su comarca.
           </p>
         </div>
@@ -191,18 +190,27 @@ const tieneEquipo = siteConfig.proyecto.equipo.length > 0;
     </div>
 
     {tieneEquipo ? (
-      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="mt-8 divide-y divide-borde">
         {siteConfig.proyecto.equipo.map((grupo) => (
-          <div class="flex flex-col rounded-xl border border-borde bg-papel p-6">
-            <h3 class="border-b border-borde pb-3 text-xs font-semibold tracking-[0.18em] text-panuelo uppercase">
-              {grupo.categoria}
-            </h3>
-            <ul class="mt-4 divide-y divide-borde">
+          <div class="grid gap-5 py-8 first:pt-0 last:pb-0 lg:grid-cols-12 lg:gap-8">
+            <div class="min-w-0 lg:col-span-3 lg:pt-1">
+              <h3 class="text-xs font-semibold tracking-[0.18em] text-panuelo uppercase">
+                {grupo.categoria}
+              </h3>
+            </div>
+
+            <ul class="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-9">
               {grupo.elementos.map((item) => (
-                <li class="py-3.5 first:pt-0 last:pb-0">
-                  <p class="text-sm font-semibold text-tinta">{item.nombre}</p>
-                  <p class="mt-1 text-xs font-medium text-tinta-suave">{item.uso}</p>
-                  <p class="mt-1 text-xs leading-relaxed text-tinta-tenue">{item.nota}</p>
+                <li class="flex flex-col rounded-xl border border-borde bg-papel p-6">
+                  <h4 class="text-base font-semibold leading-snug tracking-tight text-panuelo">
+                    {item.nombre}
+                  </h4>
+                  <p class="mt-2.5 border-l-2 border-panuelo-claro/40 pl-3 text-xs font-medium leading-relaxed text-tinta sm:text-sm">
+                    {item.uso}
+                  </p>
+                  <p class="mt-3.5 text-xs leading-relaxed text-tinta-suave sm:text-sm">
+                    {item.nota}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -241,10 +249,6 @@ const tieneEquipo = siteConfig.proyecto.equipo.length > 0;
               archivo para asumir y compensar nuestra huella medioambiental.
             </p>
           </div>
-          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-ocre-claro/40 bg-ocre/20 px-3 py-1 font-mono text-[11px] text-ocre-claro">
-            <span class="h-1.5 w-1.5 rounded-full bg-ocre-claro" aria-hidden="true"></span>
-            Cálculo automático en compilación
-          </span>
         </div>
 
         {/* Métricas principales calculadas automáticamente */}
@@ -277,18 +281,17 @@ const tieneEquipo = siteConfig.proyecto.equipo.length > 0;
             </p>
           </div>
 
-          <div class="rounded-xl border border-bosque-claro/30 bg-bosque/25 p-5">
+          <div class="rounded-xl border border-dashed border-bosque-claro/40 bg-bosque/20 p-5">
             <p class="text-[11px] font-medium tracking-wider text-bosque-claro uppercase">
-              Equivalencia de absorción
+              Compensación de huella
             </p>
             <p class="mt-2 font-mono text-3xl font-semibold tracking-tight text-papel sm:text-4xl">
-              {arbolesEquivalentes}
-              <span class="ml-1.5 text-base font-normal text-marfil/80">
-                {arbolesEquivalentes === 1 ? 'árbol' : 'árboles'}
-              </span>
+              ?
+              <span class="ml-1.5 text-base font-normal text-marfil/80">por definir</span>
             </p>
-            <p class="mt-2 text-xs text-marfil/75">
-              Estimación base de {kgCo2PorArbolAnual} kg de CO₂ absorbidos por árbol autóctono al año.
+            <p class="mt-2 text-xs leading-relaxed text-marfil/80">
+              Aún no hemos decidido cómo compensaremos estas emisiones, pero nuestro compromiso es
+              firme.
             </p>
           </div>
         </div>
